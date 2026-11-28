@@ -87,7 +87,6 @@
   <div class="label">The waitlist · Join</div>
   <h1>Four tasks.<br>One <em>spot.</em></h1>
   <p class="intro">Each task earns 10 points. Reach 40 and the form below opens — leave your X username and your wallet, and your place in line is sealed with the agents.</p>
-  <div class="joined" id="joinedLine">The gate is open. <b>0</b> archers on the list so far.</div>
 
   <div class="tasks">
     <div class="task" id="task-follow">
@@ -236,14 +235,6 @@
     });
   });
 
-  function refreshCount(){
-    fetch(API + "/waitlist/count").then(function(r){ return r.json(); }).then(function(d){
-      if (d && typeof d.count === "number") {
-        document.getElementById("joinedLine").innerHTML =
-          "The gate is open. <b>" + d.count + "</b> archers on the list so far.";
-      }
-    }).catch(function(){});
-  }
 
   // Returning archer: recover the pass by wallet if local state was lost.
   if (!myPass) {
@@ -266,7 +257,7 @@
   });
 
 
-  render(); refreshCount();
+  render(); 
 })();
 </script>
 </body>

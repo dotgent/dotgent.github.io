@@ -72,7 +72,6 @@
   <div class="label">The list · Check</div>
   <h1>Are you<br>on the <em>list?</em></h1>
   <p class="sub">One list holds every guaranteed spot, every collab holder, every name in line. Search it with your wallet or your X username.</p>
-  <div class="joined" id="joinedLine">The gate is open. <b>0</b> archers on the list so far.</div>
 
   <div class="check" id="check">
     <div class="checkrow">
@@ -106,11 +105,6 @@
   var checkMissing = document.getElementById("checkMissing");
   var SHARE_TEXT = "I'm in \u{1F3F9}\n\nJust secured my spot on the @dotgent_ whitelist \u2014 The Hooded Agents, 3,000 sealed archers on Robinhood Chain. One 1/1 Hooded King is hiding in the supply.\n\nCheck your spot before the gate fills up \u{1F447}\nhttps://dotgent.xyz/waitlist/";
 
-  fetch(API + "/waitlist/count").then(function(r){ return r.json(); }).then(function(d){
-    if (d && typeof d.count === "number") {
-      document.getElementById("joinedLine").innerHTML = "The gate is open. <b>" + d.count + "</b> archers on the list so far.";
-    }
-  }).catch(function(){});
 
   function runCheck(){
     var v = checkInput.value.trim();
