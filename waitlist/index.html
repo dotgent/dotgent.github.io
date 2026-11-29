@@ -154,7 +154,7 @@
     "Claim your spot before the gate fills up \u{1F447}";
   document.getElementById("postGo").href =
     "https://x.com/intent/post?text=" + encodeURIComponent(TEMPLATE_TEXT) +
-    "&url=" + encodeURIComponent("https://dotgent.xyz/waitlist/");
+    "&url=" + encodeURIComponent("https://dotgent.xyz/waitlist/?v=2");
 
   var done = {};
   try { done = JSON.parse(localStorage.getItem("dgt_wl_tasks") || "{}"); } catch(e) { done = {}; }
