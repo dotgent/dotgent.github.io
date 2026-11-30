@@ -33,10 +33,6 @@
                linear-gradient(180deg, rgba(8,1,0,.7), transparent 22%, transparent 72%, #170202 99%); }
   .seal { position:absolute; top:30px; right:36px; width:100px; height:100px; border-radius:50%;
     object-fit:cover; border:2px solid rgba(212,175,55,.6); box-shadow:0 0 34px rgba(0,0,0,.8); transform:rotate(6deg); }
-  .handle { position:absolute; top:48px; right:124px; z-index:6; font-size:15px; letter-spacing:2.5px;
-    color:#e9c860; text-decoration:none; text-shadow:0 2px 12px rgba(0,0,0,.95), 0 0 22px rgba(255,110,30,.25);
-    border-bottom:1px solid rgba(212,175,55,.45); padding-bottom:3px; }
-  .handle:hover { color:#f6e27a; border-bottom-color:rgba(246,226,122,.85); }
   .side-title { position:absolute; top:0; left:24px; height:100%; writing-mode:vertical-rl;
     display:flex; align-items:center; font-size:14px; letter-spacing:9px; color:rgba(232,217,176,.5); }
   .screen .center { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding-top:120px; padding-bottom:118px; }
@@ -306,7 +302,6 @@
     .screen .tag { font-size:15.5px; }
     .screen .center { padding-bottom:88px; }
     .seal { width:64px; height:64px; top:16px; right:16px; }
-    .handle { top:42px; right:88px; font-size:12.5px; letter-spacing:1.8px; }
     .side-title { display:none; }
     .split { flex-direction:column; gap:42px; padding:52px 20px 8px; }
     .left p.big { font-size:25px; }
@@ -338,23 +333,6 @@
     .rite { flex-wrap:nowrap; gap:12px; }
   }
 
-  /* ===== V6 — BACK TO MAIN PAGE ===== */
-  .home-btn { position:absolute; top:40px; left:124px; z-index:6; font-size:13px; letter-spacing:2.5px;
-    color:#e9c860; text-decoration:none; text-shadow:0 2px 12px rgba(0,0,0,.95);
-    border:1px solid rgba(212,175,55,.55); background:rgba(10,1,0,.55);
-    padding:8px 14px; border-radius:999px; white-space:nowrap; }
-  .home-btn:hover { color:#f6e27a; border-color:rgba(246,226,122,.85); }
-  @media (max-width: 760px) {
-    .home-btn { top:36px; left:84px; font-size:11.5px; letter-spacing:1.8px; padding:6px 11px; }
-  }
-
-  /* ===== V7 — HEADER LINKS CLICKABLE ===== */
-  /* .screen .center is a full-hero overlay (inset:0, z-index:6, later in DOM than
-     the header anchors at the same z-index) and swallowed every click meant for
-     them. It is purely decorative (crest + title), so it must not take clicks;
-     the header row gets its own stacking level above all hero overlays. */
-  .screen .center { pointer-events:none; }
-  .home-btn, .handle { z-index:8; pointer-events:auto; }
 </style>
 </head>
 <body>
@@ -394,8 +372,6 @@
     <span class="ember" style="left:48%; animation-delay:4.1s;"></span>
     <span class="ember" style="left:71%; animation-delay:1.2s;"></span>
     <span class="ember" style="left:85%; animation-delay:5.3s;"></span>
-    <a class="home-btn" href="https://dotgent.xyz/">&#8592; MAIN PAGE</a>
-    <a class="handle" href="https://x.com/Shadowcourt_RH" target="_blank" rel="noopener">@Shadowcourt_RH</a>
     <div class="center">
       <svg class="crest" aria-hidden="true"><use href="#orn-gunungan"/></svg>
       <h1 class="gold">SHADOW<br>COURT</h1>
