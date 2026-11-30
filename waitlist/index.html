@@ -337,6 +337,16 @@
     .left { width:100%; }
     .rite { flex-wrap:nowrap; gap:12px; }
   }
+
+  /* ===== V6 — BACK TO MAIN PAGE ===== */
+  .home-btn { position:absolute; top:40px; left:124px; z-index:6; font-size:13px; letter-spacing:2.5px;
+    color:#e9c860; text-decoration:none; text-shadow:0 2px 12px rgba(0,0,0,.95);
+    border:1px solid rgba(212,175,55,.55); background:rgba(10,1,0,.55);
+    padding:8px 14px; border-radius:999px; white-space:nowrap; }
+  .home-btn:hover { color:#f6e27a; border-color:rgba(246,226,122,.85); }
+  @media (max-width: 760px) {
+    .home-btn { top:36px; left:84px; font-size:11.5px; letter-spacing:1.8px; padding:6px 11px; }
+  }
 </style>
 </head>
 <body>
@@ -376,6 +386,7 @@
     <span class="ember" style="left:48%; animation-delay:4.1s;"></span>
     <span class="ember" style="left:71%; animation-delay:1.2s;"></span>
     <span class="ember" style="left:85%; animation-delay:5.3s;"></span>
+    <a class="home-btn" href="https://dotgent.xyz/">&#8592; MAIN PAGE</a>
     <a class="handle" href="https://x.com/Shadowcourt_RH" target="_blank" rel="noopener">@Shadowcourt_RH</a>
     <div class="center">
       <svg class="crest" aria-hidden="true"><use href="#orn-gunungan"/></svg>
