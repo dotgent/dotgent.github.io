@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SHADOW COURT — A Shadow Theatre Collection</title>
-<meta name="description" content="Request a seat at the Shadow Court. 1,000 shadow theatre pieces, 7 one-of-ones. Robinhood Chain.">
+<meta name="description" content="Request a seat at the Shadow Court. 1,000 shadow theatre pieces. Robinhood Chain.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shadow Court">
 <meta property="og:title" content="Shadow Court">
@@ -276,7 +276,6 @@
   <section class="bill">
     <h4>— PROGRAMME —</h4>
     <div class="row"><span class="k">SUPPLY</span><span class="dots"></span><span class="v">1,000 pieces</span></div>
-    <div class="row"><span class="k">ONE OF ONES</span><span class="dots"></span><span class="v">7, never repeated</span></div>
     <div class="row"><span class="k">PER WALLET</span><span class="dots"></span><span class="v">1 seat, hard cap</span></div>
     <div class="row"><span class="k">ADMISSION</span><span class="dots"></span><span class="v">From the waitlist</span></div>
     <div class="row"><span class="k">PUBLIC SALE</span><span class="dots"></span><span class="v">Only if seats remain</span></div>
@@ -316,9 +315,9 @@
 
   // Rotating summons templates — picked once per visitor, kept in local state.
   var TEMPLATES = [
-    "I have requested a seat at the @Shadowcourt_RH Shadow Court. \u{1F3AD}\n\n1,000 shadow theatre pieces. 7 one-of-ones. One seat per guest, behind one screen.\n\nThe doors do not open twice \u{1F447}",
+    "I have requested a seat at the @Shadowcourt_RH Shadow Court. \u{1F3AD}\n\n1,000 shadow theatre pieces. One seat per guest, behind one screen.\n\nThe doors do not open twice \u{1F447}",
     "A new show is coming to the screen. @Shadowcourt_RH presents SHADOW COURT — 1,000 pieces of shadow theatre on Robinhood Chain.\n\nOne wallet, one seat — admission from the waitlist. I just requested mine \u{1F447}",
-    "Behind the screen, the court is watching. \u{1F441}\n\nSHADOW COURT by @Shadowcourt_RH — 1,000 shadows, 7 one-of-ones, admission from the waitlist.\n\nRequest your seat before the candles are lit \u{1F447}"
+    "Behind the screen, the court is watching. \u{1F441}\n\nSHADOW COURT by @Shadowcourt_RH — 1,000 shadows, admission from the waitlist.\n\nRequest your seat before the candles are lit \u{1F447}"
   ];
   var tplIdx = null;
   try { tplIdx = JSON.parse(localStorage.getItem("sc_wl_tpl") || "null"); } catch(e) { tplIdx = null; }
