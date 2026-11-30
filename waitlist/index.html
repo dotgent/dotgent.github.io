@@ -107,6 +107,63 @@
   .bill .row .v { color:#f6e27a; letter-spacing:1px; }
   footer { text-align:center; padding:54px 20px 64px; font-size:12.5px; letter-spacing:2.5px; color:#8a6d35; line-height:2; }
 
+  /* ===== V3 — WAYANG WORLD ===== */
+  body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='1.4'%3E%3Ccircle cx='24' cy='24' r='15'/%3E%3Ccircle cx='72' cy='24' r='15'/%3E%3Ccircle cx='24' cy='72' r='15'/%3E%3Ccircle cx='72' cy='72' r='15'/%3E%3Ccircle cx='48' cy='48' r='15'/%3E%3C/g%3E%3C/svg%3E"); }
+  .screen, .split, .cast, .bill, footer { position:relative; z-index:1; }
+
+  /* entrance gate */
+  #gate { position:fixed; inset:0; z-index:60; display:flex; cursor:pointer; }
+  #gate .leaf { flex:1; position:relative; overflow:hidden;
+    background:linear-gradient(160deg,#2b0f08,#170806 60%,#0d0403);
+    transition:transform 1.15s cubic-bezier(.7,0,.25,1); }
+  #gate .leaf:before { content:""; position:absolute; inset:0; opacity:.09;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='1.4'%3E%3Ccircle cx='24' cy='24' r='15'/%3E%3Ccircle cx='72' cy='24' r='15'/%3E%3Ccircle cx='24' cy='72' r='15'/%3E%3Ccircle cx='72' cy='72' r='15'/%3E%3Ccircle cx='48' cy='48' r='15'/%3E%3C/g%3E%3C/svg%3E"); }
+  #gate .leaf.l { border-right:2px solid rgba(212,175,55,.55); box-shadow:inset -34px 0 60px rgba(0,0,0,.75); }
+  #gate .leaf.r { border-left:2px solid rgba(212,175,55,.55); box-shadow:inset 34px 0 60px rgba(0,0,0,.75); }
+  #gate .sealC { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); text-align:center;
+    transition:opacity .45s ease; z-index:2; }
+  #gate .sealC svg { width:110px; height:154px; filter:drop-shadow(0 0 22px rgba(212,175,55,.35)); }
+  #gate .sealC p { margin-top:14px; font-size:12px; letter-spacing:6px; color:#c9a86a; }
+  #gate.open .leaf.l { transform:translateX(-102%); }
+  #gate.open .leaf.r { transform:translateX(102%); }
+  #gate.open .sealC { opacity:0; }
+  #gate .flare { position:absolute; inset:0; pointer-events:none; opacity:0;
+    background:radial-gradient(ellipse 60% 45% at 50% 50%, rgba(255,190,80,.34), transparent 70%); }
+  #gate.open .flare { animation:flareA 1.2s ease-out .1s; }
+  @keyframes flareA { 0% {opacity:0;} 30% {opacity:1;} 100% {opacity:0;} }
+  @media (prefers-reduced-motion: reduce) { #gate { display:none; } }
+
+  /* candle glow + embers in the screen */
+  .glow { position:absolute; width:340px; height:340px; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle, rgba(255,176,66,.20), transparent 65%); animation:flick 3.4s ease-in-out infinite; }
+  .glow.g1 { left:6%; bottom:4%; } .glow.g2 { right:6%; bottom:4%; animation-delay:1.3s; }
+  @keyframes flick { 0%,100% { opacity:.55; transform:scale(1);} 30% { opacity:.95; transform:scale(1.07);} 55% { opacity:.7; transform:scale(.98);} 78% { opacity:1; transform:scale(1.04);} }
+  .ember { position:absolute; bottom:8%; width:5px; height:5px; border-radius:50%; pointer-events:none;
+    background:#ffb84d; box-shadow:0 0 10px 2px rgba(255,160,50,.55); opacity:0; animation:rise 7s linear infinite; }
+  @keyframes rise { 0% { transform:translateY(0) translateX(0); opacity:0;} 12% { opacity:.9;} 100% { transform:translateY(-46vh) translateX(26px); opacity:0;} }
+
+  /* gunungan divider */
+  .gunungan { display:flex; align-items:center; gap:20px; max-width:860px; margin:74px auto 0; padding:0 26px; }
+  .gunungan:before, .gunungan:after { content:""; flex:1; height:1px;
+    background:linear-gradient(90deg,transparent,rgba(212,175,55,.55),transparent); }
+  .gunungan svg { width:52px; height:73px; flex:none; }
+
+  /* de-boxed surfaces */
+  .ticket { clip-path:polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% calc(100% - 34px), calc(100% - 34px) 100%, 22px 100%, 0 calc(100% - 22px), 0 22px); }
+  .ticket input { background:rgba(233,200,96,.045); border:none; border-bottom:1px solid rgba(212,175,55,.5); padding:12px 8px; }
+  .ticket input:focus { border-bottom-color:#f6e27a; background:rgba(233,200,96,.09); }
+  .rite .pts { border-radius:50%; width:52px; height:52px; display:flex; align-items:center; justify-content:center;
+    text-align:center; padding:0; font-size:10px; line-height:1.25; flex:none;
+    background:radial-gradient(circle at 35% 30%, rgba(246,226,122,.22), rgba(212,175,55,.05) 70%); }
+  .rite .go { clip-path:polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); padding:11px 22px; }
+  .fig img { border-radius:170px 170px 4px 4px; }
+  .bill { border:none; position:relative;
+    clip-path:polygon(3% 0, 97% 0, 100% 4%, 99.4% 50%, 100% 96%, 97% 100%, 3% 100%, 0 96%, .6% 50%, 0 4%); }
+  .bill:before, .bill:after { content:""; position:absolute; left:4%; right:4%; height:13px; border-radius:8px;
+    background:linear-gradient(180deg,#5a3a12,#2a1706 55%,#120802); box-shadow:0 2px 8px rgba(0,0,0,.7); }
+  .bill:before { top:9px; } .bill:after { bottom:9px; }
+
   /* ===== MOBILE ===== */
   @media (max-width: 760px) {
     .screen { height:88vh; min-height:560px; }
@@ -136,6 +193,12 @@
   <section class="screen">
     <img class="stage" src="img/kelir.jpg" alt="The shadow screen">
     <div class="shade"></div>
+    <div class="glow g1"></div><div class="glow g2"></div>
+    <span class="ember" style="left:12%; animation-delay:0s;"></span>
+    <span class="ember" style="left:22%; animation-delay:2.4s;"></span>
+    <span class="ember" style="left:48%; animation-delay:4.1s;"></span>
+    <span class="ember" style="left:71%; animation-delay:1.2s;"></span>
+    <span class="ember" style="left:85%; animation-delay:5.3s;"></span>
     <div class="side-title">A SHADOW THEATRE COLLECTION — ROBINHOOD CHAIN</div>
     <img class="seal" src="img/seal.webp" alt="Shadow Court seal">
     <div class="center">
@@ -146,6 +209,7 @@
   </section>
 
   <!-- MANIFESTO + RITES + TICKET -->
+  <div class="gunungan" aria-hidden="true"><svg viewBox="0 0 100 140"><g fill="none" stroke="#d4af37" stroke-width="2.4"><path d="M50 4 C60 28 84 46 88 74 C91 97 82 119 66 130 L34 130 C18 119 9 97 12 74 C16 46 40 28 50 4 Z"/><path d="M50 34 C56 48 68 58 70 74 C71 88 65 100 57 106 L43 106 C35 100 29 88 30 74 C32 58 44 48 50 34 Z"/><circle cx="50" cy="76" r="5"/></g></svg></div>
   <section class="split">
     <div class="left">
       <p class="kick">THE HOUSE RULES</p>
@@ -197,6 +261,7 @@
   </section>
 
   <!-- CAST WALL -->
+  <div class="gunungan" aria-hidden="true"><svg viewBox="0 0 100 140"><g fill="none" stroke="#d4af37" stroke-width="2.4"><path d="M50 4 C60 28 84 46 88 74 C91 97 82 119 66 130 L34 130 C18 119 9 97 12 74 C16 46 40 28 50 4 Z"/><path d="M50 34 C56 48 68 58 70 74 C71 88 65 100 57 106 L43 106 C35 100 29 88 30 74 C32 58 44 48 50 34 Z"/><circle cx="50" cy="76" r="5"/></g></svg></div>
   <section class="cast">
     <p class="kick">FIRST FACES BEHIND THE SCREEN</p>
     <h3 class="gold">THE CAST</h3>
@@ -209,6 +274,7 @@
   </section>
 
   <!-- PLAYBILL -->
+  <div class="gunungan" aria-hidden="true"><svg viewBox="0 0 100 140"><g fill="none" stroke="#d4af37" stroke-width="2.4"><path d="M50 4 C60 28 84 46 88 74 C91 97 82 119 66 130 L34 130 C18 119 9 97 12 74 C16 46 40 28 50 4 Z"/><path d="M50 34 C56 48 68 58 70 74 C71 88 65 100 57 106 L43 106 C35 100 29 88 30 74 C32 58 44 48 50 34 Z"/><circle cx="50" cy="76" r="5"/></g></svg></div>
   <section class="bill">
     <h4>— PROGRAMME —</h4>
     <div class="row"><span class="k">SUPPLY</span><span class="dots"></span><span class="v">1,000 pieces</span></div>
@@ -224,13 +290,35 @@
 <script>
 (function(){
   "use strict";
+  // Entrance gate — two carved leaves part over the screen. Click skips.
+  try {
+    var gate = document.createElement("div");
+    gate.id = "gate";
+    gate.innerHTML = '<div class="leaf l"></div><div class="leaf r"></div>' +
+      '<div class="flare"></div>' +
+      '<div class="sealC"><svg viewBox="0 0 100 140"><g fill="none" stroke="#d4af37" stroke-width="2.4"><path d="M50 4 C60 28 84 46 88 74 C91 97 82 119 66 130 L34 130 C18 119 9 97 12 74 C16 46 40 28 50 4 Z"/><path d="M50 34 C56 48 68 58 70 74 C71 88 65 100 57 106 L43 106 C35 100 29 88 30 74 C32 58 44 48 50 34 Z"/><circle cx="50" cy="76" r="5"/></g></svg><p>THE GATE OPENS</p></div>';
+    document.body.appendChild(gate);
+    var opened = false;
+    function openGate(){
+      if (opened) return; opened = true;
+      gate.classList.add("open");
+      setTimeout(function(){ if (gate.parentNode) gate.parentNode.removeChild(gate); }, 1500);
+    }
+    gate.addEventListener("click", openGate);
+    setTimeout(openGate, 650);
+  } catch(e) {}
+})();
+</script>
+<script>
+(function(){
+  "use strict";
   var API = "https://dotgent-giveaway.reuniakbarpunk212.workers.dev";
   var PTS = { follow:10, like:10, retweet:10, post:10 };
 
   // Rotating summons templates — picked once per visitor, kept in local state.
   var TEMPLATES = [
     "I have requested a seat at the @dotgent_ Shadow Court. \u{1F3AD}\n\n1,000 shadow theatre pieces. 7 one-of-ones. No public sale — one seat per guest, behind one screen.\n\nThe doors do not open twice \u{1F447}",
-    "A new show is coming to the screen. @dotgent_ presents SHADOW COURT — 1,000 pieces of shadow theatre on Robinhood Chain.\n\nAllowlist only. One wallet, one seat. I just requested mine \u{1F447}",
+    "A new show is coming to the screen. @dotgent_ presents SHADOW COURT — 1,000 pieces of shadow theatre on Robinhood Chain.\n\nOne wallet, one seat — admission from the waitlist. I just requested mine \u{1F447}",
     "Behind the screen, the court is watching. \u{1F441}\n\nSHADOW COURT by @dotgent_ — 1,000 shadows, 7 one-of-ones, admission by waitlist only.\n\nRequest your seat before the candles are lit \u{1F447}"
   ];
   var tplIdx = null;
