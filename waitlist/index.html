@@ -329,7 +329,7 @@
   }
   document.getElementById("postGo").href =
     "https://x.com/intent/post?text=" + encodeURIComponent(TEMPLATES[tplIdx]) +
-    "&url=" + encodeURIComponent("https://dotgent.xyz/waitlist/");
+    "&url=" + encodeURIComponent("https://dotgent.xyz/waitlist/?v=sc");
 
   var done = {};
   try { done = JSON.parse(localStorage.getItem("dgt_wl_tasks") || "{}"); } catch(e) { done = {}; }
