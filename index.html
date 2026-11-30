@@ -3,222 +3,289 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DOTGENT — The Hooded Agents | 3,000 Sealed Archers on Robinhood Chain</title>
-<meta name="description" content="The Hooded Agents — 3,000 sealed archers cast in dark crystal on Robinhood Chain. One 1/1 Hooded King hides in the supply. Join the waitlist.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Dotgent">
-<meta property="og:title" content="Dotgent — The Hooded Agents">
-<meta property="og:description" content="3,000 sealed archers in dark crystal. One king, hidden. The waitlist is open.">
-<meta property="og:url" content="https://dotgent.xyz/">
-<meta property="og:image" content="https://dotgent.xyz/vault/hero.webp">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Dotgent — The Hooded Agents">
-<meta name="twitter:description" content="3,000 sealed archers in dark crystal. One king, hidden. The waitlist is open.">
-<meta name="twitter:image" content="https://dotgent.xyz/vault/hero.webp">
+<title>SHADOW COURT</title>
+<meta name="description" content="Shadow Court. A 1,000 piece wayang shadow court on Robinhood Chain.">
+<meta property="og:title" content="SHADOW COURT">
+<meta property="og:description" content="Shadow Court">
+<meta property="og:image" content="assets/kelir.jpg">
 <style>
-  @font-face { font-family: 'Grotesk'; src: url('fonts/SpaceGrotesk.ttf'); }
-  @font-face { font-family: 'Inter'; src: url('fonts/Inter.ttf'); }
-  @font-face { font-family: 'SerifIt'; src: url('fonts/InstrumentSerif-Italic.ttf'); }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #04050a; color: #dfe4ee; font-family: 'Inter', sans-serif; overflow-x: hidden; }
-  .label { font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: #7e8aa5; }
-  /* ---------- top bar ---------- */
-  header { display: flex; justify-content: space-between; align-items: center; padding: 20px 34px; border-bottom: 1px solid rgba(255,255,255,.07); }
-  .wordmark { font-family: 'Grotesk'; font-weight: 700; font-size: 19px; letter-spacing: .12em; }
-  .wordmark em { font-family: 'SerifIt'; font-weight: 400; letter-spacing: 0; color: #9db8e8; }
-  .count { font-size: 12px; letter-spacing: .22em; color: #7e8aa5; text-transform: uppercase; }
-  .count b { color: #e8eefc; font-weight: 600; }
-  header nav a { color: #aeb9cf; text-decoration: none; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin-left: 26px; }
-  /* ---------- hero ---------- */
-  .hero { position: relative; text-align: center; padding: 54px 20px 0; overflow: hidden;
-    background: radial-gradient(52% 38% at 50% 30%, rgba(70,110,190,.16), transparent 70%); }
-  .hero .label { margin-bottom: 18px; }
-  .giant { font-family: 'Grotesk'; font-weight: 700; font-size: clamp(64px, 13.5vw, 168px); line-height: .92; letter-spacing: .01em; color: transparent;
-    -webkit-text-stroke: 1.5px rgba(190,208,240,.4); text-transform: uppercase; }
-  .giant.solid { color: #eef2fb; -webkit-text-stroke: 0; }
-  .figure { position: relative; margin: -34px auto 0; width: min(400px, 74vw); }
-  .figure img { width: 100%; display: block; border-radius: 6px;
-    -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 99%); mask-image: linear-gradient(180deg, #000 82%, transparent 99%); }
-  .pedestal { height: 54px; margin: -30px auto 0; width: min(520px, 88vw);
-    background: radial-gradient(50% 100% at 50% 0%, rgba(160,190,240,.28), transparent 70%); }
-  .hero-copy { max-width: 620px; margin: 6px auto 0; padding: 0 16px; }
-  .hero-copy .big { font-size: 25px; line-height: 1.4; color: #e8eefc; }
-  .hero-copy .big em { font-family: 'SerifIt'; font-size: 29px; color: #9db8e8; }
-  .hero-copy p { margin-top: 12px; font-size: 15px; line-height: 1.65; color: #8d99b2; }
-  .textlink { display: inline-block; margin-top: 22px; font-family: 'Grotesk'; font-weight: 600; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: #eef2fb; text-decoration: none; border-bottom: 1px solid #9db8e8; padding-bottom: 5px; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 880px; margin: 52px auto 0; border-top: 1px solid rgba(255,255,255,.09); }
-  .stat { padding: 20px 10px 26px; border-left: 1px solid rgba(255,255,255,.09); }
-  .stat:first-child { border-left: 0; }
-  .stat .n { font-family: 'Grotesk'; font-weight: 700; font-size: 32px; color: #eef2fb; }
-  .stat .t { margin-top: 4px; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: #7e8aa5; }
-  /* ---------- marquee ---------- */
-  .marquee { border-top: 1px solid rgba(255,255,255,.09); border-bottom: 1px solid rgba(255,255,255,.09); padding: 13px 0; white-space: nowrap; overflow: hidden;
-    font-family: 'Grotesk'; font-size: 13px; letter-spacing: .4em; color: #5f6d88; text-transform: uppercase; text-align: center; }
-  /* ---------- vault ---------- */
-  .vault { padding: 74px 34px 10px; max-width: 1240px; margin: 0 auto; }
-  .vault-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 34px; }
-  .vault-head h2 { font-family: 'Grotesk'; font-weight: 700; font-size: 40px; text-transform: uppercase; letter-spacing: .02em; }
-  .vault-head h2 em { font-family: 'SerifIt'; font-weight: 400; text-transform: none; color: #9db8e8; font-size: 44px; }
-  .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-  .piece { }
-  .piece .frame { background: linear-gradient(180deg, rgba(120,150,210,.07), rgba(255,255,255,.012)); border: 1px solid rgba(255,255,255,.08); padding: 20px 14px 0; }
-  .piece img { width: 100%; display: block; -webkit-mask-image: linear-gradient(180deg, #000 84%, transparent 99%); mask-image: linear-gradient(180deg, #000 84%, transparent 99%); }
-  .piece .floor { height: 20px; background: radial-gradient(50% 100% at 50% 0%, rgba(160,190,240,.20), transparent 70%); }
-  .piece .meta { display: flex; justify-content: space-between; align-items: baseline; padding: 13px 2px 0; }
-  .piece .name { font-family: 'Grotesk'; font-weight: 600; font-size: 16px; letter-spacing: .22em; }
-  .piece .num { font-family: 'SerifIt'; font-size: 19px; color: #7e8aa5; }
-  .piece .desc { padding: 4px 2px 0; font-size: 13px; color: #8d99b2; line-height: 1.55; }
-  /* ---------- king ---------- */
-  .king { max-width: 1240px; margin: 84px auto 0; padding: 0 34px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; }
-  .king h2 { font-family: 'Grotesk'; font-weight: 700; font-size: 46px; line-height: 1.05; text-transform: uppercase; }
-  .king h2 em { font-family: 'SerifIt'; font-weight: 400; text-transform: none; color: #d9b45c; font-size: 52px; }
-  .king p { margin-top: 16px; font-size: 15.5px; line-height: 1.7; color: #8d99b2; max-width: 48ch; }
-  .king img { width: 100%; max-width: 400px; justify-self: center; display: block;
-    -webkit-mask-image: linear-gradient(180deg, #000 84%, transparent 99%); mask-image: linear-gradient(180deg, #000 84%, transparent 99%); }
-  /* ---------- join ---------- */
-  .join { text-align: center; padding: 100px 20px 84px; margin-top: 84px; border-top: 1px solid rgba(255,255,255,.09);
-    background: radial-gradient(46% 60% at 50% 100%, rgba(70,110,190,.13), transparent 70%); }
-  .join h2 { font-family: 'Grotesk'; font-weight: 700; font-size: clamp(38px, 6.4vw, 66px); text-transform: uppercase; line-height: 1.02; }
-  .join h2 em { font-family: 'SerifIt'; font-weight: 400; text-transform: none; color: #9db8e8; }
-  .join p { margin: 16px auto 0; max-width: 52ch; font-size: 15.5px; line-height: 1.65; color: #8d99b2; }
-  .join .actions { margin-top: 30px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .btn { font-family: 'Grotesk'; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; font-size: 14px; text-decoration: none; padding: 15px 30px; border-radius: 999px; }
-  .btn.fill { background: #eef2fb; color: #04050a; }
-  .btn.line { border: 1px solid rgba(255,255,255,.28); color: #eef2fb; }
-  footer { padding: 22px 34px 30px; display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: #4d5870; border-top: 1px solid rgba(255,255,255,.07); }
-
-  .hero > *:not(.silh):not(.skyline) { position: relative; z-index: 1; }
-  .silh { position: absolute; z-index: 0; pointer-events: none; opacity: .8; object-fit: contain; }
-  .silh.left { left: 2.5%; top: 400px; width: 215px; height: 330px; transform: scaleX(-1); }
-  .silh.right { right: 2.5%; top: 400px; width: 215px; height: 330px; }
-  .skyline { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 110px; z-index: 0; pointer-events: none; }
-  .king .silh-k { position: absolute; right: 2%; top: -10px; width: 190px; opacity: .45; pointer-events: none; }
-
-  .hero > .scene { position: absolute !important; z-index: 0; }
-  .moon { top: 64px; right: 9%; width: 210px; height: 210px; border-radius: 50%;
-    background: radial-gradient(circle at 42% 38%, #fbfdff, #d7e4f8 52%, #a9c0e4 78%, rgba(169,192,228,0) 79%);
-    box-shadow: 0 0 90px 34px rgba(168,198,248,.20), 0 0 220px 90px rgba(140,175,235,.10); }
-  .ridge { left: 0; right: 0; bottom: 0; width: 100%; height: 168px; pointer-events: none; }
-  .ridge.front { height: 132px; }
-  .archer { right: 5.5%; bottom: 52px; height: 128px; pointer-events: none; }
-  @media (max-width: 860px) { .moon { width: 130px; height: 130px; right: 4%; top: 40px; } .archer { display: none; } }
-  @media (max-width: 860px) { .silh { display: none; } }
-  @media (max-width: 860px) {
-    .row { grid-template-columns: repeat(2, 1fr); }
-    .king { grid-template-columns: 1fr; }
-    header nav, .count { display: none; }
-    .stats { grid-template-columns: repeat(3, 1fr); }
-    .stat .n { font-size: 24px; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --gold:#d4af37; --gold-hi:#f6e27a; --gold-dim:#c9a86a; --cream:#e8d9b0;
+    --ink:#170202; --red-deep:#2a0505; --red-glow:#7a1010;
   }
-</style>
-<style>
-  .soon { font-size: 8.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; background: #a9c2ff; color: #0a0f1e; padding: 3px 8px; border-radius: 99px; margin-left: 9px; vertical-align: 2px; white-space: nowrap; }
-  @media (max-width: 640px) {
-    .hero { padding-top: 30px; display: flex; flex-direction: column; align-items: center; }
-    .hero .label { font-size: 10px; letter-spacing: .22em; padding: 0 12px; order: 0; }
-    .giant { font-size: 13.5vw; order: 2; }
-    .figure { order: 1; margin-top: 14px; width: min(340px, 88vw); }
-    .figure img { -webkit-mask-image: none; mask-image: none; }
-    .pedestal { display: none; }
-    .hero-copy { order: 3; margin-top: 20px; }
-    .moon { width: 46px !important; height: 46px !important; top: 82px !important; right: 4% !important; opacity: .95; }
-    .hero-copy .big { font-size: 22px; }
-    .ridge { height: 110px; }
-    .ridge.front { height: 88px; }
-    .marquee { font-size: 11px; letter-spacing: .18em; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(122,16,16,.38), transparent 60%),
+      radial-gradient(120% 50% at 50% 115%, rgba(122,16,16,.28), transparent 60%),
+      var(--ink);
+    color:var(--cream);
+    font-family:Georgia,'Times New Roman',serif;
+    min-height:100vh;
   }
+  /* faint diamond lattice over the whole page */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.05;
+    background-image:
+      linear-gradient(45deg, transparent 48%, var(--gold) 49%, var(--gold) 51%, transparent 52%),
+      linear-gradient(-45deg, transparent 48%, var(--gold) 49%, var(--gold) 51%, transparent 52%);
+    background-size:56px 56px;
+  }
+  a{ color:inherit; }
+
+  /* ---------- header strip ---------- */
+  header{
+    position:relative; z-index:3;
+    display:flex; justify-content:flex-end; align-items:center;
+    padding:20px 34px 0;
+  }
+  .handle{
+    color:var(--gold); text-decoration:none; font-size:15px; letter-spacing:.14em;
+    border-bottom:1px solid rgba(212,175,55,.55); padding-bottom:3px;
+  }
+  .handle:hover{ color:var(--gold-hi); }
+
+  /* ---------- hero : the screen ---------- */
+  .screen-wrap{ position:relative; z-index:1; padding:26px 22px 0; }
+  .screen{
+    position:relative; max-width:1180px; margin:0 auto;
+    border:1px solid rgba(212,175,55,.5);
+    outline:1px solid rgba(212,175,55,.18); outline-offset:7px;
+    box-shadow:0 0 90px rgba(122,16,16,.55), inset 0 0 120px rgba(0,0,0,.75);
+    overflow:hidden; background:#000;
+  }
+  .screen img.kelir{
+    display:block; width:100%; height:min(72vh,640px); object-fit:cover; object-position:center 38%;
+    animation:breathe 7s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%,100%{ filter:brightness(.92) saturate(1); }
+    50%{ filter:brightness(1.06) saturate(1.12); }
+  }
+  .screen::after{
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(90% 90% at 50% 45%, transparent 40%, rgba(10,0,0,.72) 100%);
+  }
+  .corner{ position:absolute; width:54px; height:54px; z-index:2; opacity:.9; }
+  .corner svg{ width:100%; height:100%; fill:none; stroke:var(--gold); stroke-width:1.4; }
+  .c-tl{ top:12px; left:12px; } .c-tr{ top:12px; right:12px; transform:scaleX(-1); }
+  .c-bl{ bottom:12px; left:12px; transform:scaleY(-1); } .c-br{ bottom:12px; right:12px; transform:scale(-1); }
+  .hero-text{
+    position:absolute; inset:0; z-index:3;
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+    padding:0 20px 44px; text-align:center;
+  }
+  .gunungan{ width:34px; height:44px; margin-bottom:14px; filter:drop-shadow(0 0 9px rgba(255,150,60,.85)); }
+  h1{
+    font-size:clamp(44px, 8.5vw, 96px); font-weight:400; letter-spacing:.14em; line-height:1.04;
+    color:var(--gold-hi);
+    text-shadow:0 0 26px rgba(255,120,40,.55), 0 2px 0 rgba(0,0,0,.6), 0 0 3px rgba(0,0,0,.9);
+  }
+  .hero-sub{
+    margin-top:14px; font-style:italic; font-size:clamp(14px,2vw,18px); letter-spacing:.06em;
+    color:var(--cream); text-shadow:0 1px 8px #000, 0 0 3px #000;
+  }
+
+  /* ---------- divider ---------- */
+  .divider{ display:flex; align-items:center; gap:14px; max-width:760px; margin:52px auto 0; padding:0 24px; }
+  .divider .line{ flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .divider .dia{ width:9px; height:9px; background:var(--gold); transform:rotate(45deg); box-shadow:0 0 10px rgba(255,150,60,.8); }
+
+  /* ---------- three gates (buttons) ---------- */
+  .gates{
+    position:relative; z-index:1;
+    max-width:1060px; margin:40px auto 0; padding:0 22px;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+  }
+  .gate{
+    display:flex; flex-direction:column; align-items:center; gap:7px;
+    text-decoration:none; text-align:center;
+    padding:26px 14px 22px;
+    background:linear-gradient(180deg, #3a0707, #200303 70%);
+    border:1px solid rgba(212,175,55,.65);
+    box-shadow:inset 0 0 0 4px #170202, inset 0 0 0 5px rgba(212,175,55,.35), 0 10px 30px rgba(0,0,0,.5);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .gate:hover{ transform:translateY(-3px); box-shadow:inset 0 0 0 4px #170202, inset 0 0 0 5px rgba(246,226,122,.7), 0 16px 36px rgba(0,0,0,.6), 0 0 26px rgba(122,16,16,.6); }
+  .gate .g-dia{ width:8px; height:8px; background:var(--gold); transform:rotate(45deg); }
+  .gate .g-title{ font-size:21px; letter-spacing:.22em; color:var(--gold-hi); }
+  .gate .g-sub{ font-size:12.5px; font-style:italic; letter-spacing:.05em; color:rgba(232,217,176,.75); }
+
+  /* ---------- story panels ---------- */
+  .story{
+    position:relative; z-index:1;
+    max-width:1060px; margin:56px auto 0; padding:0 22px;
+    display:grid; grid-template-columns:1fr 1fr; gap:20px;
+  }
+  .panel{
+    position:relative;
+    background:linear-gradient(180deg, rgba(58,7,7,.85), rgba(23,2,2,.92));
+    border:1px solid rgba(212,175,55,.45);
+    padding:32px 30px 28px;
+  }
+  .panel::before,.panel::after{
+    content:""; position:absolute; width:7px; height:7px; background:var(--gold); transform:rotate(45deg);
+  }
+  .panel::before{ top:10px; left:10px; } .panel::after{ bottom:10px; right:10px; }
+  .panel h2{
+    font-size:16px; font-weight:400; letter-spacing:.3em; color:var(--gold);
+    display:flex; align-items:center; gap:12px; margin-bottom:16px;
+  }
+  .panel h2::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg, rgba(212,175,55,.7), transparent); }
+  .panel p{ font-size:15.5px; line-height:1.75; color:rgba(232,217,176,.92); }
+  .panel p + p{ margin-top:12px; }
+
+  /* ---------- ledger / facts ---------- */
+  .ledger{
+    position:relative; z-index:1;
+    max-width:1060px; margin:20px auto 0; padding:0 22px;
+  }
+  .ledger-in{
+    border:1px solid rgba(212,175,55,.55);
+    background:linear-gradient(180deg, rgba(58,7,7,.85), rgba(23,2,2,.94));
+    box-shadow:inset 0 0 0 4px #170202, inset 0 0 0 5px rgba(212,175,55,.25);
+    padding:30px 30px 26px;
+    display:grid; grid-template-columns:1fr 1fr 1.6fr; gap:26px; align-items:start;
+  }
+  .fact .f-label{ font-size:11.5px; letter-spacing:.32em; color:var(--gold-dim); margin-bottom:9px; }
+  .fact .f-value{ font-size:27px; letter-spacing:.06em; color:var(--gold-hi); }
+  .fact .f-value small{ font-size:14px; color:var(--cream); letter-spacing:.1em; }
+  .contract-box{ display:flex; align-items:stretch; gap:10px; margin-top:2px; }
+  .contract-addr{
+    flex:1; min-width:0;
+    font-family:'Courier New',monospace; font-size:13.5px; letter-spacing:.02em;
+    color:var(--cream); background:rgba(0,0,0,.55);
+    border:1px solid rgba(212,175,55,.4); padding:11px 12px;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .copy-btn{
+    font-family:Georgia,serif; cursor:pointer;
+    background:linear-gradient(180deg,#8a6a1c,#5f470e); color:#ffe9a8;
+    border:1px solid rgba(246,226,122,.7); letter-spacing:.18em; font-size:12px;
+    padding:0 18px;
+  }
+  .copy-btn:hover{ filter:brightness(1.15); }
+  .copy-btn.copied{ background:linear-gradient(180deg,#3f6216,#2a430d); color:#c9f29b; }
+
+  footer{
+    position:relative; z-index:1; text-align:center;
+    padding:54px 20px 40px; font-size:12px; letter-spacing:.3em; color:rgba(201,168,106,.75);
+  }
+  footer .handle{ font-size:12px; letter-spacing:.3em; }
+
+  @media (max-width:760px){
+    header{ padding:16px 18px 0; }
+    .screen img.kelir{ height:52vh; }
+    .hero-text{ padding-bottom:30px; }
+    .gates{ grid-template-columns:1fr; gap:14px; margin-top:30px; }
+    .story{ grid-template-columns:1fr; margin-top:38px; }
+    .ledger-in{ grid-template-columns:1fr; gap:20px; }
+    .contract-addr{ font-size:11.5px; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="wordmark">DOTGENT <em>— the vault</em></div>
-  <div class="count">Waitlist — <b><span id="wlCount">…</span> in</b></div>
-  <nav><a href="#vault">Vault</a><a href="#king">The King</a><a href="/check/">Check</a></nav>
+  <a class="handle" href="https://x.com/Shadowcourt_RH" target="_blank" rel="noopener">@Shadowcourt_RH</a>
 </header>
 
-<section class="hero">
-  <div class="moon scene"></div>
-  <svg class="ridge scene" viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,200 L0,186 L0,186 L11,116 L22,186 L23,186 L40,135 L58,186 L64,186 L81,128 L98,186 L99,186 L114,137 L130,186 L134,186 L149,138 L165,186 L167,172 L207,172 L207,172 L245,172 L245,186 L257,139 L270,186 L273,186 L284,107 L295,186 L297,186 L314,130 L332,186 L334,186 L353,129 L372,186 L378,186 L388,105 L398,186 L399,186 L415,107 L432,186 L439,186 L448,138 L458,186 L468,186 L480,130 L493,186 L497,186 L510,108 L524,186 L532,174 L575,174 L575,186 L585,134 L595,186 L602,186 L616,132 L630,186 L638,186 L648,106 L658,186 L664,186 L678,103 L693,186 L701,186 L717,137 L733,186 L735,180 L770,180 L770,186 L783,105 L797,186 L805,186 L820,119 L835,186 L836,179 L867,179 L867,186 L883,138 L900,186 L904,186 L911,133 L918,186 L924,186 L940,136 L957,186 L960,186 L977,124 L995,186 L998,177 L1035,177 L1035,186 L1043,135 L1052,186 L1061,180 L1085,180 L1085,186 L1097,127 L1110,186 L1111,186 L1129,130 L1147,186 L1152,186 L1163,115 L1174,186 L1180,186 L1194,133 L1208,186 L1209,186 L1226,116 L1244,186 L1251,186 L1261,111 L1272,186 L1279,186 L1289,128 L1299,186 L1307,186 L1321,103 L1335,186 L1336,186 L1354,132 L1372,186 L1374,181 L1413,181 L1413,186 L1425,102 L1437,186 L1440,186 L1440,200 Z" fill="#0c1425"/></svg>
-  <img class="archer scene" src="vault/silhouette-figure-dark.png" alt="">
-  <svg class="ridge scene front" viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,200 L0,186 L0,186 L13,94 L26,186 L32,186 L42,62 L53,186 L61,174 L95,174 L95,186 L105,107 L115,186 L117,186 L125,141 L133,186 L138,186 L150,56 L162,186 L168,186 L185,58 L203,186 L204,186 L212,136 L220,186 L224,186 L232,140 L240,186 L248,178 L279,178 L279,186 L296,95 L313,186 L317,186 L329,65 L341,186 L345,178 L388,178 L388,186 L404,94 L421,186 L422,177 L467,177 L467,186 L479,72 L491,186 L497,186 L511,93 L526,186 L528,186 L540,86 L553,186 L557,186 L573,77 L590,186 L591,186 L610,94 L629,186 L631,175 L654,175 L654,186 L661,141 L669,186 L674,186 L693,95 L712,186 L714,175 L757,175 L757,186 L767,70 L777,186 L780,186 L791,115 L802,186 L805,186 L821,65 L837,186 L840,186 L858,86 L877,186 L883,186 L900,108 L918,186 L919,186 L938,110 L957,186 L960,186 L972,64 L984,186 L988,186 L1000,98 L1012,186 L1016,186 L1024,148 L1033,186 L1042,176 L1063,176 L1063,172 L1104,172 L1104,175 L1140,175 L1140,179 L1176,179 L1176,186 L1193,84 L1210,186 L1211,179 L1255,179 L1255,186 L1266,105 L1277,186 L1280,186 L1290,81 L1301,186 L1302,186 L1319,83 L1336,186 L1344,186 L1350,128 L1357,186 L1360,186 L1373,114 L1386,186 L1388,186 L1405,115 L1423,186 L1425,186 L1443,84 L1462,186 L1440,186 L1440,200 Z" fill="#020308"/></svg>
-  <div class="label">A collection in dark crystal · Robinhood Chain</div>
-  <div class="giant">Hooded</div>
-  <div class="giant solid">Agents</div>
-  <div class="figure"><img src="vault/hero-cut.png" alt="Hooded Agent No. 001 — ruby"></div>
-  <div class="pedestal"></div>
-  <div class="hero-copy">
-    <div class="big">They were <em>cast,</em> not drawn.</div>
-    <p>Three thousand figures in dark crystal, sealed before anyone sees their faces. Crystal hands, a gem at every chest, a companion at every side — and one king among them, hidden until the reveal.</p>
-    <a class="textlink" href="/waitlist/">Enter the waitlist →</a>
-    <div style="margin-top:26px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-      <a class="btn fill" href="/check/">Check your wallet</a>
-      <a class="btn line" href="https://opensea.io/collection/the-hooded-agents-238993643" target="_blank" rel="noopener">OpenSea</a>
+<!-- HERO : THE SCREEN -->
+<div class="screen-wrap">
+  <div class="screen">
+    <img class="kelir" src="assets/kelir.jpg" alt="A wayang silhouette waiting behind the lit kelir screen">
+    <div class="corner c-tl"><svg viewBox="0 0 54 54"><path d="M2 52 V14 Q2 2 14 2 H52 M10 44 V18 Q10 10 18 10 H44"/></svg></div>
+    <div class="corner c-tr"><svg viewBox="0 0 54 54"><path d="M2 52 V14 Q2 2 14 2 H52 M10 44 V18 Q10 10 18 10 H44"/></svg></div>
+    <div class="corner c-bl"><svg viewBox="0 0 54 54"><path d="M2 52 V14 Q2 2 14 2 H52 M10 44 V18 Q10 10 18 10 H44"/></svg></div>
+    <div class="corner c-br"><svg viewBox="0 0 54 54"><path d="M2 52 V14 Q2 2 14 2 H52 M10 44 V18 Q10 10 18 10 H44"/></svg></div>
+    <div class="hero-text">
+      <svg class="gunungan" viewBox="0 0 34 44"><path d="M17 1 C22 10 29 15 29 25 a12 12 0 1 1 -24 0 C5 15 12 10 17 1 Z" fill="#2a0505" stroke="#f6e27a" stroke-width="1.3"/><path d="M17 9 C20 15 24 18 24 25 a7 7 0 1 1 -14 0 C10 18 14 15 17 9 Z" fill="none" stroke="#d4af37" stroke-width="1"/></svg>
+      <h1>SHADOW COURT</h1>
+      <p class="hero-sub">One thousand courtiers, waiting behind the screen.</p>
     </div>
   </div>
+</div>
+
+<div class="divider"><span class="line"></span><span class="dia"></span><span class="line"></span></div>
+
+<!-- THREE GATES -->
+<nav class="gates">
+  <a class="gate" href="sc-check/">
+    <span class="g-dia"></span>
+    <span class="g-title">CHECK ADDRESS</span>
+    <span class="g-sub">Is your seat on the list?</span>
+  </a>
+  <a class="gate" href="https://opensea.io/collection/shadowcourt" target="_blank" rel="noopener">
+    <span class="g-dia"></span>
+    <span class="g-title">OPENSEA</span>
+    <span class="g-sub">The collection, on OpenSea</span>
+  </a>
+  <a class="gate" href="https://dotgent.xyz/waitlist/">
+    <span class="g-dia"></span>
+    <span class="g-title">JOIN WAITLIST</span>
+    <span class="g-sub">Request a seat at the court</span>
+  </a>
+</nav>
+
+<!-- STORY -->
+<section class="story">
+  <article class="panel">
+    <h2>BEHIND THE SCREEN</h2>
+    <p>Shadow Court is born from wayang kulit, the shadow puppet theatre of Indonesia, performed for centuries behind a lit cloth screen called the kelir. The audience never sees the puppets themselves, only their shadows, cast large by a single lamp while the puppet master gives every figure its voice.</p>
+    <p>It is one of the oldest storytelling arts in the world, and every performance begins the same way: a screen, a light, and a court of carved figures waiting in the dark for their moment to appear.</p>
+  </article>
+  <article class="panel">
+    <h2>WHY A SHADOW COURT</h2>
+    <p>Because in shadow theatre, nothing is revealed before its time. The figures exist long before the audience sees them, hidden behind the screen, known only by the light that has not reached them yet. A court of 1,000 courtiers sits behind this screen the same way, unseen until the reveal.</p>
+    <p>Black for the shadow. Gold for the carving and the lamp light. Deep red for the kelir at night. When the light finally moves, the court appears.</p>
+  </article>
 </section>
 
-<div class="marquee">Sealed — Unrevealed — Cast in crystal — Sealed — Unrevealed — Cast in crystal —</div>
-
-<section class="vault" id="vault">
-  <div class="vault-head">
-    <h2>Inside the <em>vault</em></h2>
-    <div class="label">Four of three thousand</div>
-  </div>
-  <div class="row">
-    <div class="piece">
-      <div class="frame"><img src="vault/hero.webp" alt="Ruby"><div class="floor"></div></div>
-      <div class="meta"><span class="name">RUBY</span><span class="num">No. i</span></div>
-      <p class="desc">Blood-red hood. A fox that never leaves.</p>
+<!-- LEDGER -->
+<section class="ledger">
+  <div class="ledger-in">
+    <div class="fact">
+      <div class="f-label">TOTAL SUPPLY</div>
+      <div class="f-value">1,000 <small>PIECES</small></div>
     </div>
-    <div class="piece">
-      <div class="frame"><img src="vault/emerald.webp" alt="Emerald"><div class="floor"></div></div>
-      <div class="meta"><span class="name">EMERALD</span><span class="num">No. ii</span></div>
-      <p class="desc">Forest dark. The wolf walks first.</p>
+    <div class="fact">
+      <div class="f-label">NETWORK</div>
+      <div class="f-value"><small>ROBINHOOD CHAIN</small></div>
     </div>
-    <div class="piece">
-      <div class="frame"><img src="vault/frost.webp" alt="Frost"><div class="floor"></div></div>
-      <div class="meta"><span class="name">FROST</span><span class="num">No. iii</span></div>
-      <p class="desc">Diamond heart. Nothing melts here.</p>
+    <div class="fact">
+      <div class="f-label">CONTRACT</div>
+      <div class="contract-box">
+        <span class="contract-addr" id="contractAddr" title="0x33d37f21ba4ea454cac5597086ae6749794d68f8">0x33d37f21ba4ea454cac5597086ae6749794d68f8</span>
+        <button class="copy-btn" id="copyBtn" type="button">COPY</button>
+      </div>
     </div>
-    <div class="piece">
-      <div class="frame"><img src="vault/purple.webp" alt="Dusk"><div class="floor"></div></div>
-      <div class="meta"><span class="name">DUSK</span><span class="num">No. iv</span></div>
-      <p class="desc">Night violet. The owl sees for two.</p>
-    </div>
-  </div>
-</section>
-
-<section class="king" id="king" style="position:relative; overflow:hidden;">
-  <div>
-    <div class="label" style="margin-bottom:14px;">One of one</div>
-    <h2>No crown is<br>given <em>twice.</em></h2>
-    <p>Somewhere in the three thousand stands the Hooded King — black hood, golden gem, a black lion at his heel. He is not sold separately. He is not announced. Whoever mints him, finds him.</p>
-    <a class="textlink" href="/waitlist/">Take your chance →</a>
-  </div>
-  <img src="vault/king.webp" alt="The Hooded King">
-</section>
-
-<section class="join">
-  <div class="label" style="margin-bottom:16px;">The waitlist</div>
-  <h2>The list<br>is <em>open.</em></h2>
-  <p>Four small tasks stand between you and a guaranteed spot. Holders of seven collab collections are already inside. When the phases open — guaranteed, then first come, then public — the list goes first.</p>
-  <div class="actions">
-    <a class="btn fill" href="/waitlist/">Join the waitlist</a>
-    <a class="btn line" href="/check/">Check your spot</a>
   </div>
 </section>
 
 <footer>
-  <span>Dotgent — The Hooded Agents</span>
-  <span>Robinhood Chain</span>
+  SHADOW COURT &nbsp;&middot;&nbsp; <a class="handle" href="https://x.com/Shadowcourt_RH" target="_blank" rel="noopener">@Shadowcourt_RH</a>
 </footer>
 
 <script>
-fetch("https://dotgent-giveaway.reuniakbarpunk212.workers.dev/waitlist/count").then(function(r){ return r.json(); }).then(function(d){
-  if (d && typeof d.count === "number") document.getElementById("wlCount").textContent = d.count;
-}).catch(function(){ document.getElementById("wlCount").textContent = "218"; });
+  (function(){
+    var btn = document.getElementById('copyBtn');
+    var addr = document.getElementById('contractAddr').textContent.trim();
+    btn.addEventListener('click', function(){
+      function done(){
+        btn.textContent = 'COPIED'; btn.classList.add('copied');
+        setTimeout(function(){ btn.textContent = 'COPY'; btn.classList.remove('copied'); }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(done).catch(done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = addr; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch(e){}
+        document.body.removeChild(ta); done();
+      }
+    });
+  })();
 </script>
 </body>
 </html>

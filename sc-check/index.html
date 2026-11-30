@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHADOW COURT — CHECK ADDRESS</title>
+<meta name="description" content="Shadow Court address check.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --gold:#d4af37; --gold-hi:#f6e27a; --gold-dim:#c9a86a; --cream:#e8d9b0;
+    --ink:#170202;
+  }
+  body{
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(122,16,16,.38), transparent 60%),
+      radial-gradient(120% 50% at 50% 115%, rgba(122,16,16,.28), transparent 60%),
+      var(--ink);
+    color:var(--cream);
+    font-family:Georgia,'Times New Roman',serif;
+    min-height:100vh;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.05;
+    background-image:
+      linear-gradient(45deg, transparent 48%, var(--gold) 49%, var(--gold) 51%, transparent 52%),
+      linear-gradient(-45deg, transparent 48%, var(--gold) 49%, var(--gold) 51%, transparent 52%);
+    background-size:56px 56px;
+  }
+  a{ color:inherit; }
+  .wrap{ position:relative; z-index:1; max-width:680px; margin:0 auto; padding:34px 20px 60px; }
+  .back{ font-size:12.5px; letter-spacing:.26em; color:var(--gold-dim); text-decoration:none; }
+  .back:hover{ color:var(--gold-hi); }
+  .kelir-strip{
+    margin-top:22px; border:1px solid rgba(212,175,55,.5);
+    outline:1px solid rgba(212,175,55,.18); outline-offset:6px;
+    overflow:hidden; box-shadow:0 0 60px rgba(122,16,16,.5);
+    position:relative;
+  }
+  .kelir-strip img{ display:block; width:100%; height:190px; object-fit:cover; object-position:center 42%; animation:breathe 7s ease-in-out infinite; }
+  @keyframes breathe{ 0%,100%{ filter:brightness(.92);} 50%{ filter:brightness(1.06) saturate(1.12);} }
+  .kelir-strip::after{ content:""; position:absolute; inset:0; background:radial-gradient(90% 100% at 50% 50%, transparent 35%, rgba(10,0,0,.7) 100%); }
+  h1{
+    margin-top:38px; text-align:center; font-weight:400;
+    font-size:clamp(28px,6vw,40px); letter-spacing:.24em; color:var(--gold-hi);
+    text-shadow:0 0 22px rgba(255,120,40,.45);
+  }
+  .sub{ text-align:center; margin-top:10px; font-style:italic; font-size:14.5px; color:rgba(232,217,176,.8); }
+  .divider{ display:flex; align-items:center; gap:14px; margin:30px auto 0; }
+  .divider .line{ flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .divider .dia{ width:9px; height:9px; background:var(--gold); transform:rotate(45deg); box-shadow:0 0 10px rgba(255,150,60,.8); }
+  .box{
+    margin-top:30px;
+    background:linear-gradient(180deg, rgba(58,7,7,.88), rgba(23,2,2,.94));
+    border:1px solid rgba(212,175,55,.55);
+    box-shadow:inset 0 0 0 4px #170202, inset 0 0 0 5px rgba(212,175,55,.28);
+    padding:28px 24px 24px;
+  }
+  label{ display:block; font-size:11.5px; letter-spacing:.32em; color:var(--gold-dim); margin-bottom:11px; }
+  .row{ display:flex; gap:10px; }
+  input{
+    flex:1; min-width:0;
+    font-family:'Courier New',monospace; font-size:14px; color:var(--cream);
+    background:rgba(0,0,0,.55); border:1px solid rgba(212,175,55,.45);
+    padding:13px 12px; outline:none;
+  }
+  input:focus{ border-color:var(--gold-hi); }
+  button{
+    font-family:Georgia,serif; cursor:pointer; letter-spacing:.2em; font-size:13px;
+    background:linear-gradient(180deg,#8a6a1c,#5f470e); color:#ffe9a8;
+    border:1px solid rgba(246,226,122,.7); padding:0 22px;
+  }
+  button:hover{ filter:brightness(1.15); }
+  .result{
+    margin-top:22px; min-height:64px; display:none;
+    border:1px solid rgba(212,175,55,.4); background:rgba(0,0,0,.45);
+    padding:18px 16px; text-align:center;
+  }
+  .result.show{ display:block; }
+  .result .r-title{ font-size:24px; letter-spacing:.3em; }
+  .result .r-sub{ margin-top:7px; font-size:13.5px; font-style:italic; color:rgba(232,217,176,.85); }
+  .result.team .r-title{ color:var(--gold-hi); text-shadow:0 0 16px rgba(255,150,60,.7); }
+  .result.gtd .r-title{ color:#8fe3ae; }
+  .result.none .r-title{ color:#ff9d7a; }
+  .result.bad .r-title{ color:#ff9d7a; font-size:18px; }
+  .note{ margin-top:20px; text-align:center; font-size:12px; letter-spacing:.08em; color:rgba(201,168,106,.65); }
+  footer{ margin-top:44px; text-align:center; font-size:11.5px; letter-spacing:.3em; color:rgba(201,168,106,.7); }
+  @media (max-width:560px){
+    .row{ flex-direction:column; }
+    button{ padding:13px 22px; }
+    .kelir-strip img{ height:150px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">&larr; SHADOW COURT</a>
+
+  <div class="kelir-strip">
+    <img src="../assets/kelir.jpg" alt="The kelir screen">
+  </div>
+
+  <h1>ADDRESS CHECK</h1>
+  <p class="sub">One list. Three answers. Is your seat on it?</p>
+
+  <div class="divider"><span class="line"></span><span class="dia"></span><span class="line"></span></div>
+
+  <div class="box">
+    <label for="addr">EVM WALLET ADDRESS</label>
+    <div class="row">
+      <input id="addr" type="text" placeholder="0x..." autocomplete="off" spellcheck="false">
+      <button id="go" type="button">CHECK</button>
+    </div>
+    <div class="result" id="result">
+      <div class="r-title" id="rTitle"></div>
+      <div class="r-sub" id="rSub"></div>
+    </div>
+  </div>
+
+  <p class="note">List snapshot: November 30, 2026. Lists are still being collected from partner communities.</p>
+
+  <footer>SHADOW COURT &middot; ROBINHOOD CHAIN</footer>
+</div>
+
+<script>
+  var LISTS = {"0x0138218c7d775474202af17fda3bf4824341839d":"GTD","0x01eab4d2f3b423afb2f5fb8f1f9067efcabb8b23":"GTD","0x029c7705ed7e6f82af8360b660d4cd85f14009cf":"GTD","0x07cc1ec595fa336f3801478b5a03756a45132044":"GTD","0x089bf21a0f5be634168826c2602cdff25fd8e247":"GTD","0x0f00d04fbfd8066bc0bdb86f8a02a8281455a643":"GTD","0x0f6786090c3078401c1c2971517f7d68f925e534":"GTD","0x13d2e7eee59e67ab8091f0020798e703763f3f8c":"GTD","0x1441e8da8155cd3bd2fa8285c08bc023d2c26726":"GTD","0x14d56f71d0723e2bc04d9bd1cab120c4d6bec2f5":"GTD","0x153e8fca5bb920d8c092e049ceb8ed40d58ae460":"GTD","0x1622cc01ac7ae0307c87f47bed1f75b42126daab":"GTD","0x174660b9bba48e7828bad96f5cddf11c5f563bd6":"GTD","0x186a81bccf37cdac15ec7f176ab9234cc7251ac4":"GTD","0x1a2dace6e86ef8af3b20d852f8ec4bb09e4c0e69":"GTD","0x1a38129cfb961fbff97dcc68f645a97425bc418c":"GTD","0x1bcdef3aefe592ee8f4bdbbb1391790501cc648d":"GTD","0x1d81a612d87ad5bffb94b7c3f7d06c63f2a1508c":"GTD","0x1e2a48d621ffdd5817015366cd2d33994c08858b":"GTD","0x1eab044a4b38c72d4c5fcba7b5edb04ecfa88902":"GTD","0x2099115a8616267008e793b91f6d4df06ef45544":"GTD","0x20db36a987f11a0db7ac9cb083186561d20e868c":"GTD","0x215c375ea1605b092703da9773fde16421ea9b10":"GTD","0x21c84986f3951b0ff68184bff6d04c2716b5b48e":"GTD","0x2975f515b4698b3ff9a768f0f289df6ad36d9d6f":"GTD","0x2c25c462e00a00e9177520a86a6bebc4275ecb9b":"GTD","0x2cd0ad94ab8da1f0a880eca4c5b4bfaf2b164811":"GTD","0x2f111181020ba4d0884fa415a6e71507f413629e":"GTD","0x3028edfb7712023a3762b870b7f342248a32ec0d":"GTD","0x33c97a9957af86dc62dc8511b64be60c03226812":"GTD","0x35b230a20d4b6599a74de56555edb8a040a37df5":"GTD","0x37b1fbdcd1d257dbfafc7d3e59913e79477f8a3e":"GTD","0x3e7589fc06dbe70e46e4b4172c161feb273eba8b":"GTD","0x3f85ab89b36d63987cfeaf4d28a441495f7a3d08":"GTD","0x400b6f18c9aa9a5f8ed91507eb33cacae928004b":"GTD","0x4244fcdb91b66fa2f3cc98dfafabdeab633aa092":"GTD","0x426142ecff9801bfabe8ecba60ec4afb1422394f":"GTD","0x4325a81d3d1efe627a5ca63c4e102e6f3acd5bf3":"GTD","0x44010d08dda23f6ebcb60cf9aca85a8a247ca0f3":"GTD","0x4487ebec3f4b0676db6ebdf57da4468eeb1bf1a2":"GTD","0x476eb9c06e31c37e5268d930ecf15a9c1ee63b45":"GTD","0x47d2b6d9c730a36e25b412d206ac696b02c60ea7":"GTD","0x4a497c30220424a3e1797ac39e11017816877a89":"GTD","0x4ac40138f6c71cf78ff6004cd00d68802d56b61e":"GTD","0x50f56ff8b37ed5f086ea9b4b968fd4317929e1ba":"GTD","0x51c7561ba63a541d90c557e7acef3cab10c26856":"GTD","0x526c64ee0f397efa215f18bf2c09d7156e289779":"GTD","0x52d426d3b3393e53a9c7233fe035e0febd191e3c":"GTD","0x5300bab3417232447d3948e839d227f96b109b39":"GTD","0x54281a665cef2de3ab8a49c383a96ea19b2ab0e7":"GTD","0x54c9c787849c0382834a4b1925dccf200600340f":"GTD","0x55588a895b873f1a6d870a77fb891944aa106647":"GTD","0x560f4e7d96702763dda7f693311673cdee60ec46":"GTD","0x568dd7928cc9d41ee1e7a130ec971ae068b98c22":"GTD","0x5783ddeda656a9b8abedacc4a70193e90004e0bb":"GTD","0x5ab65392a3c9d3997fa50e1a97a3eaac2f81f7a4":"GTD","0x5dcdd3b4f04e145f3ef5c27a2b997a0432602c98":"GTD","0x60f880f6cb4681dc5ed0065ee40ee99c7bc394e4":"GTD","0x6325569b10bcfeec6e3006421ddcfc9a9d5688a0":"GTD","0x64bdbe6106062f96e64232f059ecfe22e70459ec":"GTD","0x651d38a8c91b6256fe4adc2772ab332ee2458241":"GTD","0x65326567d1c805976922c081a197947a11bec2c3":"GTD","0x662eb1c44fa6ee53136b0b96a6d52c944d6ce574":"GTD","0x67c81fcff81851ebdc7d21f5cb4495f12d00c1af":"GTD","0x68b16c919df56e234f7b428f616eb78f6ca5b32e":"GTD","0x6d3696b410180cb0c9c1c8b29cdc0198640cb2fa":"GTD","0x7195e51f56385a27a48069b485609effbbdd2940":"GTD","0x71d3b62d1f461909707ddaaea6b283a5be63662b":"GTD","0x72b2e0b90d044d9a7acf8f95c4bb96b395596667":"GTD","0x743e7a6122fd3dfeaf95013a19326868e7e3f65e":"GTD","0x75158bfecc19eb7018d716cccfaa3ba32b5ebaa9":"GTD","0x756b2d3c439c780ddf9a7612440574fbe3019500":"GTD","0x75f6aa9d4d790b19082e29fe58c71b80df91d62e":"GTD","0x78442a513a95536b4be0bc8a742720517b68fc5b":"GTD","0x79c3b59f942b6682b68c55b9fdd2c264504b27a3":"GTD","0x7a086a31046ac36a487533003e246c1ae55ee7ea":"GTD","0x7a0ceb221cf52ed0f3b6358eca0e788696ed645a":"GTD","0x7bd83885010522a96c32fd1db6eaf8c69b05074b":"GTD","0x7d056e74bc6dbf79896aad30466346315d156e66":"GTD","0x7f69217061f02013cdfee5b3a1bdc8304d23ae06":"GTD","0x80286131e1a54df262975b693930c319a88876c2":"GTD","0x8647e897211caa1c18e283e0df7909069c2e3dce":"GTD","0x87b2fefe22afae0114456c1bfcb18c6e7205a4cc":"GTD","0x89a173313fb942ff40bd8904da499ff8d5091900":"GTD","0x89a6521273aa98aa055a95d1e530a562fe897117":"TEAM","0x8a41c680db1f782b5b526c20b38c8ec9af55e8b3":"GTD","0x8a6ec63209c099197d2746fa48b964c27041da85":"GTD","0x8c35c5d3bad3ceb79565316c941e4fa8ea283bde":"GTD","0x9016208000806cfb0bcc4eaee46eca64f617b7e3":"GTD","0x908b224711d7be1f2194014de54d7631d36a4141":"GTD","0x91ab8098d100b019aacd2db2b172b96205dc11d2":"GTD","0x9238d059e8ba0260229166950df9fbbafb2d822d":"GTD","0x95a3a9b250debbf904b7ee2f85e088e96d67aa50":"GTD","0x977e814704edc8a84413b6fb32d23276304430e0":"GTD","0x97c863a7cee221c5cc9cbdda7f5f97c003789943":"GTD","0x9af4bd82244357756c2a2d07578d0103a05145c2":"GTD","0x9b5c11355630131755d2af06ead307e92f9aeee9":"GTD","0x9b7103844b0c7c8bff5e41599ba0382d34515eb9":"GTD","0x9f45731e5ef897a52423a8b077a5528bca14370e":"GTD","0x9f8ffcf4d57dc59056581cd9fb7c1f1592878020":"GTD","0xa07d055d971126af3e199bc8eb7e468caaa8396d":"GTD","0xa11955761b7f8d91a073739dbad646b3809bb24b":"GTD","0xa23e3660ca3b2f921711e9ec07eaec92b1414251":"GTD","0xa330bb1f6dd54031708c81f218b82df75496218e":"GTD","0xa4e517f1a5dec63d1c7350a389c39eeced491c0a":"GTD","0xa54a72457df27aae9e55a20ec9a594b8f79289f7":"GTD","0xa66c096842cece9558da79cce9d1c61aa16ec3b2":"GTD","0xaa444d0a74fc71660b3c037fda3a585a13680687":"GTD","0xab311f59bb220a677d296630db20d54943c5b2b2":"GTD","0xac7d715fe09b3cb3ae9a067e9b7e6d12df7d6cec":"GTD","0xacd5b45b968e0eb556c840d917c37818646cb692":"GTD","0xb13758a32ee2a9eeba57aeaa01e5e4b42de0cccd":"GTD","0xb137d2e792bb31412f59d5a2a3e951af83c26d72":"GTD","0xb37fe18b1b6c21845fbf13c367a3daa2135ff0a8":"GTD","0xb474921bf5c91f2ce6fe6e5ac8e418fd84e6f1b2":"GTD","0xb4781865a07b0dbda812012e3b9a79b9976d55cb":"GTD","0xb5fe0eeced0638421a4947d5a0b4e33ea68c38d2":"GTD","0xb6968a8948cddbc214d242a0ae06c6b0a425af15":"GTD","0xb6aa64203e5654fc826da6d9d3897a1113a9840b":"GTD","0xb7cea3ec8b9a6de91ddfcc30c36baf22d4f0a8ad":"GTD","0xb83e7bc105361a7c290bdb3cf81f0d648986c5e3":"GTD","0xb85110fa1aebd94fc8347569e5dbed076eab73bc":"GTD","0xbaec3070254fed50f436c532267934145505059e":"GTD","0xbcd2390dfcc327bda69f4dd73143188a6033878a":"GTD","0xbf1f45832ba39f148d9f02e2b1867436839e123b":"GTD","0xc0369be473500220e4ff0cd11c795141208cca27":"GTD","0xc27413d37376926a6b41b60cedb1093d13341aa9":"GTD","0xcf20b54ca6cce5b654ce747f865432f871481bdc":"GTD","0xd38f2482d942d643a8ad270b588484c66181cc7a":"GTD","0xd397f57a7f9c24e9da4729916731097bd0ba05ae":"GTD","0xd3f4d13ff98b95bb22b62901055fc4686e6ad3e3":"GTD","0xd4f9a9ca52d34d3ada76420788009200d2121b7f":"GTD","0xd5dc870b28088ce3b6a4403806d466177bde0b7f":"GTD","0xdb92ce6263f1cdfbcee92e8ee8617c9d04090152":"GTD","0xde1a31657ba9223faf690f3bfff16b7c4139e3a6":"GTD","0xe3942d936ead6bcbda64a379aae346083085b9e0":"GTD","0xe68df3d55cd6edeb4d4ed7f1b70df2313dbb2b4d":"GTD","0xe6b0a093fd35aa5262b57218d74286b408f291eb":"GTD","0xe6f6a57eddce889190d39bbb3b978a8cf8a5a1db":"GTD","0xe7cc5fb53339e22cf1c51d2393beb2f1d10649f2":"GTD","0xeb57b97dfe107c84ac7622275f27a7afdfdb19be":"GTD","0xeeab912bb557c32ad2823077d5001bff040289fe":"GTD","0xf0b1b6ac8343c0a26f84483c9b4f840cbd573004":"GTD","0xf275d2c85bd0b37d039af558c93513d272eec6b7":"GTD","0xf3b4ed028f5ce3901af9ee70e3cb5ccfea80a5bf":"GTD","0xf78654dfe4b966a24dcd83762a87b1063352205f":"GTD","0xf7b7e6293422c41fa6cdbc8edc502e38b8a59a56":"GTD","0xfae068278208eec6f5fdddfce00e97cd8d02b7cf":"GTD","0xfbb78ec1225b3e59a009b40825430bd80c6ab160":"GTD","0xfd0d24692df090bf5b789d3bbf0b72872498f9e8":"GTD","0xfe0cff31cd2ef6ebb087450169c4fe1935ed7a4c":"GTD","0xfef9259b12b98793452df86dac1bd9590584816a":"GTD"};
+  (function(){
+    var input = document.getElementById('addr');
+    var btn = document.getElementById('go');
+    var box = document.getElementById('result');
+    var title = document.getElementById('rTitle');
+    var sub = document.getElementById('rSub');
+    function show(cls, t, s){
+      box.className = 'result show ' + cls;
+      title.textContent = t; sub.textContent = s;
+    }
+    function check(){
+      var v = input.value.trim().toLowerCase();
+      if (!/^0x[0-9a-f]{40}$/.test(v)) {
+        show('bad', 'INVALID ADDRESS', 'That does not look like a complete EVM wallet address.');
+        return;
+      }
+      var hit = LISTS[v];
+      if (hit === 'TEAM') {
+        show('team', 'TEAM', 'This wallet sits with the court itself. Earliest entry, Dec 1.');
+      } else if (hit === 'GTD') {
+        show('gtd', 'GTD', 'This wallet holds a guaranteed seat. See you at the GTD phase, Dec 1.');
+      } else {
+        show('none', 'NOT REGISTERED', 'This wallet is not on the Team or GTD lists. The waitlist and the public phase are still open roads.');
+      }
+    }
+    btn.addEventListener('click', check);
+    input.addEventListener('keydown', function(e){ if (e.key === 'Enter') check(); });
+  })();
+</script>
+</body>
+</html>
