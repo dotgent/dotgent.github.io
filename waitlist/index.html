@@ -347,6 +347,14 @@
   @media (max-width: 760px) {
     .home-btn { top:36px; left:84px; font-size:11.5px; letter-spacing:1.8px; padding:6px 11px; }
   }
+
+  /* ===== V7 — HEADER LINKS CLICKABLE ===== */
+  /* .screen .center is a full-hero overlay (inset:0, z-index:6, later in DOM than
+     the header anchors at the same z-index) and swallowed every click meant for
+     them. It is purely decorative (crest + title), so it must not take clicks;
+     the header row gets its own stacking level above all hero overlays. */
+  .screen .center { pointer-events:none; }
+  .home-btn, .handle { z-index:8; pointer-events:auto; }
 </style>
 </head>
 <body>
