@@ -3,53 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SHADOW COURT — A Shadow Theatre Collection</title>
-<meta name="description" content="Request a seat at the Shadow Court. 1,000 shadow theatre pieces. Robinhood Chain.">
+<title>SHADOW COURT</title>
+<meta name="description" content="Shadow Court">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shadow Court">
 <meta property="og:title" content="Shadow Court">
-<meta property="og:description" content="One thousand shadows. One screen. No second show. Request your seat.">
+<meta property="og:description" content="Shadow Court">
 <meta property="og:url" content="https://dotgent.xyz/waitlist/?v=sc4">
 <meta property="og:image" content="https://dotgent.xyz/waitlist/img/share-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Shadow Court">
-<meta name="twitter:description" content="One thousand shadows. One screen. No second show. Request your seat.">
+<meta name="twitter:description" content="Shadow Court">
 <meta name="twitter:image" content="https://dotgent.xyz/waitlist/img/share-card.jpg">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#080303; color:#e8d9b0; font-family:Georgia,'Times New Roman',serif; overflow-x:hidden; }
+  body { background:#170202; color:#e8d9b0; font-family:Georgia,'Times New Roman',serif; overflow-x:hidden;
+    background-image:radial-gradient(ellipse 90% 55% at 50% -5%, rgba(150,30,8,.28), transparent 60%),
+                     radial-gradient(ellipse 70% 40% at 50% 108%, rgba(120,22,4,.20), transparent 65%); }
   .gold { background:linear-gradient(180deg,#f6e27a 15%,#d4af37 55%,#9a7418 90%);
     -webkit-background-clip:text; background-clip:text; color:transparent; }
 
   /* ===== THE SCREEN ===== */
   .screen { position:relative; height:96vh; min-height:640px; overflow:hidden; }
-  .screen > img.stage { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 32%; }
+  .screen > img.stage { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 42%;
+    filter:saturate(1.12) contrast(1.04); animation:kelirbreathe 7s ease-in-out infinite; }
+  @keyframes kelirbreathe { 0%,100% { filter:saturate(1.12) contrast(1.04) brightness(1);} 50% { filter:saturate(1.2) contrast(1.05) brightness(1.07);} }
   .screen .shade { position:absolute; inset:0;
-    background:radial-gradient(ellipse 75% 60% at 50% 46%, transparent 40%, rgba(4,1,1,.55) 78%, rgba(2,0,0,.94) 100%),
-               linear-gradient(180deg, rgba(3,1,1,.72), transparent 22%, transparent 74%, #080303 99%); }
+    background:radial-gradient(ellipse 75% 60% at 50% 46%, transparent 34%, rgba(10,1,0,.5) 76%, rgba(5,0,0,.95) 100%),
+               linear-gradient(180deg, rgba(8,1,0,.7), transparent 22%, transparent 72%, #170202 99%); }
   .seal { position:absolute; top:30px; right:36px; width:100px; height:100px; border-radius:50%;
     object-fit:cover; border:2px solid rgba(212,175,55,.6); box-shadow:0 0 34px rgba(0,0,0,.8); transform:rotate(6deg); }
+  .handle { position:absolute; top:48px; right:124px; z-index:6; font-size:15px; letter-spacing:2.5px;
+    color:#e9c860; text-decoration:none; text-shadow:0 2px 12px rgba(0,0,0,.95), 0 0 22px rgba(255,110,30,.25);
+    border-bottom:1px solid rgba(212,175,55,.45); padding-bottom:3px; }
+  .handle:hover { color:#f6e27a; border-bottom-color:rgba(246,226,122,.85); }
   .side-title { position:absolute; top:0; left:24px; height:100%; writing-mode:vertical-rl;
     display:flex; align-items:center; font-size:14px; letter-spacing:9px; color:rgba(232,217,176,.5); }
-  .screen .center { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding-bottom:96px; }
+  .screen .center { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding-top:120px; padding-bottom:118px; }
   .screen h1 { font-size:92px; letter-spacing:20px; text-align:center; line-height:1.05;
-    filter:drop-shadow(0 4px 22px rgba(0,0,0,.85)); }
+    filter:drop-shadow(0 4px 22px rgba(0,0,0,.85)) drop-shadow(0 0 38px rgba(255,110,30,.30)); }
   .screen .tag { margin-top:16px; font-style:italic; font-size:21px; color:#efe0b8; letter-spacing:1px;
     text-shadow:0 2px 14px rgba(0,0,0,.9); text-align:center; padding:0 20px; }
   .screen .scroll { margin-top:32px; font-size:12px; letter-spacing:6px; color:rgba(232,217,176,.65); }
 
   /* ===== MANIFESTO + RITES + TICKET ===== */
-  .split { max-width:1240px; margin:0 auto; padding:88px 30px 20px; display:flex; gap:64px; align-items:flex-start; }
+  .split { max-width:1240px; margin:0 auto; padding:64px 30px 20px; display:flex; gap:64px; align-items:flex-start; }
   .left { flex:1.25; }
   .kick { font-size:13px; letter-spacing:6px; color:#c9a86a; margin-bottom:20px; }
   .left p.big { font-size:35px; line-height:1.42; color:#efe3c0; }
   .left p.big em { color:#f6e27a; }
   .left p.small { margin-top:24px; font-size:16.5px; line-height:1.65; color:#bfa76e; max-width:540px; }
 
-  .rites { margin-top:44px; border-top:1px solid rgba(212,175,55,.25); }
+  .rites { margin-top:44px; border-top:1px solid rgba(212,175,55,.25); max-width:660px; }
   .rite { display:flex; align-items:center; gap:16px; padding:17px 2px; border-bottom:1px solid rgba(212,175,55,.16); }
   .rite .num { font-style:italic; font-size:20px; color:#c9a86a; width:32px; flex:none; }
-  .rite .what { flex:1; min-width:0; }
+  .rite .what { flex:1; min-width:0; border-bottom:2px dotted rgba(212,175,55,.28); padding-bottom:7px; margin-right:4px; }
   .rite .what .t { font-size:17px; letter-spacing:.03em; color:#efe3c0; }
   .rite .what .s { font-size:13.5px; color:#a8894f; margin-top:2px; }
   .rite .pts { font-size:11px; letter-spacing:2px; color:#f6e27a; border:1px solid rgba(212,175,55,.45); padding:6px 10px; white-space:nowrap; }
@@ -59,8 +67,8 @@
   .rite.done .pts { color:#8fe3ae; border-color:rgba(120,220,160,.45); }
   .rite.done .go { background:#2fbf5a; color:#0d2013; }
 
-  .ticket { flex:1; transform:rotate(-1.3deg); background:linear-gradient(160deg,#2a1408,#190b05 75%);
-    border:1px solid rgba(212,175,55,.45); padding:28px 32px 24px; position:relative;
+  .ticket { flex:1; transform:rotate(-1.3deg); background:linear-gradient(160deg,#3a0d05,#1e0402 75%);
+    border:1px solid rgba(212,175,55,.45); padding:28px 32px 30px; position:relative;
     box-shadow:14px 22px 50px rgba(0,0,0,.65); }
   .ticket:before { content:""; position:absolute; left:-1px; right:-1px; top:60px;
     border-top:2px dashed rgba(212,175,55,.35); }
@@ -72,7 +80,7 @@
   .ptsline { margin-top:8px; font-size:11.5px; letter-spacing:3px; color:#c9a86a; }
   .locknote { font-size:14.5px; color:#f6e27a; margin:16px 0 2px; font-style:italic; }
   .ticket label { display:block; font-size:11.5px; letter-spacing:2.5px; color:#c9a86a; margin:15px 0 6px; }
-  .ticket input { width:100%; padding:12px 14px; background:#0d0505; border:1px solid rgba(212,175,55,.35);
+  .ticket input { width:100%; padding:12px 14px; background:#1c0302; border:1px solid rgba(212,175,55,.35);
     color:#efe0b8; font-family:Georgia,serif; font-size:15px; outline:none; }
   .ticket input:disabled { opacity:.45; }
   .msg { margin-top:13px; font-size:14.5px; min-height:21px; }
@@ -98,14 +106,14 @@
   .f4 { right:0; top:150px; } .f4 img { width:230px; height:230px; }
 
   /* ===== PLAYBILL ===== */
-  .bill { max-width:860px; margin:46px auto 0; padding:52px 60px 44px;
-    background:linear-gradient(180deg,#150806,#0d0403); border:1px solid rgba(212,175,55,.3); }
+  .bill { max-width:860px; margin:46px auto 0; padding:52px 60px 80px;
+    background:linear-gradient(180deg,#2a0703,#160302); border:1px solid rgba(212,175,55,.3); }
   .bill h4 { text-align:center; font-size:15px; letter-spacing:8px; color:#c9a86a; margin-bottom:28px; }
   .bill .row { display:flex; align-items:baseline; font-size:19px; padding:11px 0; }
   .bill .row .k { letter-spacing:3px; color:#e8d9b0; }
   .bill .row .dots { flex:1; margin:0 14px; border-bottom:2px dotted rgba(212,175,55,.4); transform:translateY(-4px); }
   .bill .row .v { color:#f6e27a; letter-spacing:1px; }
-  footer { text-align:center; padding:54px 20px 64px; font-size:12.5px; letter-spacing:2.5px; color:#8a6d35; line-height:2; }
+  footer { text-align:center; padding:40px 20px 48px; font-size:12.5px; letter-spacing:2.5px; color:#8a6d35; line-height:2; }
 
   /* ===== V3 — WAYANG WORLD ===== */
   body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.05;
@@ -115,7 +123,7 @@
   /* entrance gate */
   #gate { position:fixed; inset:0; z-index:60; display:flex; cursor:pointer; }
   #gate .leaf { flex:1; position:relative; overflow:hidden;
-    background:linear-gradient(160deg,#2b0f08,#170806 60%,#0d0403);
+    background:linear-gradient(160deg,#420f04,#220503 60%,#150202);
     transition:transform 1.15s cubic-bezier(.7,0,.25,1); }
   #gate .leaf:before { content:""; position:absolute; inset:0; opacity:.09;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='1.4'%3E%3Ccircle cx='24' cy='24' r='15'/%3E%3Ccircle cx='72' cy='24' r='15'/%3E%3Ccircle cx='24' cy='72' r='15'/%3E%3Ccircle cx='72' cy='72' r='15'/%3E%3Ccircle cx='48' cy='48' r='15'/%3E%3C/g%3E%3C/svg%3E"); }
@@ -144,7 +152,7 @@
   @keyframes rise { 0% { transform:translateY(0) translateX(0); opacity:0;} 12% { opacity:.9;} 100% { transform:translateY(-46vh) translateX(26px); opacity:0;} }
 
   /* gunungan divider */
-  .gunungan { display:flex; align-items:center; gap:20px; max-width:860px; margin:74px auto 0; padding:0 26px; }
+  .gunungan { display:flex; align-items:center; gap:20px; max-width:860px; margin:56px auto 0; padding:0 26px; }
   .gunungan:before, .gunungan:after { content:""; flex:1; height:1px;
     background:linear-gradient(90deg,transparent,rgba(212,175,55,.55),transparent); }
   .gunungan svg { width:52px; height:73px; flex:none; }
@@ -170,47 +178,195 @@
   .poststat.ok { color:#ffe9a8; font-style:normal; }
   .poststat.err { color:#ff9d7a; font-style:normal; }
 
+  /* ===== V4 — KELIR ORNAMENTS ===== */
+  /* carved wooden screen frame around the hero, gold hairlines between wood bands */
+  .screen::after { content:""; position:absolute; inset:0; z-index:4; pointer-events:none;
+    box-shadow:
+      inset 0 0 0 2px rgba(246,226,122,.35),
+      inset 0 0 0 10px rgba(24,10,2,.92),
+      inset 0 0 0 12px rgba(212,175,55,.55),
+      inset 0 0 0 24px rgba(30,13,3,.94),
+      inset 0 0 0 26px rgba(212,175,55,.28),
+      inset 0 0 120px rgba(0,0,0,.55); }
+  .screen .center, .screen .seal, .screen .side-title { z-index:6; }
+  .screen .seal { outline:1px dashed rgba(212,175,55,.45); outline-offset:5px; }
+
+  /* faint gold diamond lattice behind everything (second pattern layer) */
+  body::after { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 18 L30 24 L24 30 L18 24 Z' fill='none' stroke='%23d4af37' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-size:48px 48px; background-position:24px 24px; }
+
+  /* carved corner flourishes (inline SVG, gold sulur curl + flame tongue) */
+  .cnr { position:absolute; width:46px; height:46px; pointer-events:none; opacity:.9; z-index:3; }
+  .cnr.tl { top:10px; left:10px; }
+  .cnr.tr { top:10px; right:10px; transform:scaleX(-1); }
+  .cnr.bl { bottom:10px; left:10px; transform:scaleY(-1); }
+  .cnr.br { bottom:10px; right:10px; transform:scale(-1,-1); }
+  .cnr.scr { width:60px; height:60px; z-index:5; opacity:.95; }
+  .cnr.scr.tl { top:36px; left:36px; } .cnr.scr.tr { top:36px; right:36px; }
+  .cnr.scr.bl { bottom:36px; left:36px; } .cnr.scr.br { bottom:36px; right:36px; }
+  .bill .cnr.tl { top:24px; left:26px; } .bill .cnr.tr { top:24px; right:26px; }
+  .bill .cnr.bl { bottom:24px; left:26px; } .bill .cnr.br { bottom:24px; right:26px; }
+  .ticket .cnr { width:40px; height:40px; }
+  .ticket .admit, .ticket .fine { padding-left:30px; padding-right:30px; }
+
+  /* gunungan crests */
+  .crest { width:44px; height:62px; margin-bottom:18px; color:#e9c860;
+    filter:drop-shadow(0 0 14px rgba(255,140,40,.55)); }
+  .billcrest { width:38px; height:53px; display:block; margin:2px auto 16px; color:#e9c860;
+    filter:drop-shadow(0 0 10px rgba(255,140,40,.45)); }
+  .gunungan svg { filter:drop-shadow(0 0 9px rgba(255,140,40,.5)); }
+
+  /* headings — carved-gold flanks */
+  .kick { display:flex; align-items:center; gap:12px; }
+  .kick::before { content:""; width:30px; height:1px; flex:none;
+    background:linear-gradient(90deg, transparent, rgba(212,175,55,.7)); }
+  .kick::after { content:""; width:7px; height:7px; flex:none; transform:rotate(45deg);
+    background:linear-gradient(135deg,#f6e27a,#9a7418); box-shadow:0 0 7px rgba(212,175,55,.5); }
+  .ticket h2 { display:flex; align-items:center; gap:14px; }
+  .ticket h2::before { content:""; width:9px; height:9px; flex:none; transform:rotate(45deg);
+    background:linear-gradient(135deg,#f6e27a,#9a7418); box-shadow:0 0 8px rgba(212,175,55,.5); }
+  .ticket h2::after { content:""; flex:1; height:1px;
+    background:linear-gradient(90deg, rgba(212,175,55,.6), transparent); }
+  .bill h4 { display:flex; align-items:center; justify-content:center; gap:18px; }
+  .bill h4::before, .bill h4::after { content:""; width:74px; height:10px; flex:none; background-repeat:no-repeat;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 L10 5 L5 10 L0 5 Z' fill='%23d4af37'/%3E%3C/svg%3E"),
+                     linear-gradient(90deg, transparent, rgba(212,175,55,.65));
+    background-size:9px 9px, 100% 1px; background-position:right center, left center; }
+  .bill h4::after { transform:scaleX(-1); }
+
+  /* ticket — inner carved line, punched stub notches, brighter tear line */
+  .ticket { box-shadow:14px 22px 50px rgba(0,0,0,.65),
+    inset 0 0 0 1px rgba(246,226,122,.14), inset 0 0 34px rgba(0,0,0,.45); }
+  .ticket:before { border-top:2px dashed rgba(246,226,122,.5); }
+  .ticket::after { content:""; position:absolute; left:0; right:0; top:49px; height:22px; pointer-events:none;
+    background:
+      radial-gradient(circle 11px at 0 50%, #170202 10.5px, rgba(23,2,2,0) 11.5px),
+      radial-gradient(circle 11px at 100% 50%, #170202 10.5px, rgba(23,2,2,0) 11.5px);
+    background-repeat:no-repeat; }
+
+  /* playbill rollers — ember-gold end caps */
+  .bill:before, .bill:after {
+    background:
+      radial-gradient(circle at 9px 50%, #e9c860 0 3px, rgba(233,200,96,0) 4.5px),
+      radial-gradient(circle at calc(100% - 9px) 50%, #e9c860 0 3px, rgba(233,200,96,0) 4.5px),
+      linear-gradient(180deg,#5a3a12,#2a1706 55%,#120802); }
+
+  /* buttons & coins — letterpress gold, dashed plaque line, sealed rings */
+  .ticket button { box-shadow:inset 0 1px 0 rgba(255,248,210,.65),
+    inset 0 -2px 0 rgba(90,58,10,.45), inset 0 0 0 1px rgba(36,19,0,.35); }
+  #verifyBtn { outline:1px dashed rgba(212,175,55,.35); outline-offset:-5px; }
+  .rite .go { box-shadow:inset 0 1px 0 rgba(255,248,210,.55), inset 0 -2px 0 rgba(90,58,10,.4); }
+  .rite.done .go { box-shadow:inset 0 1px 0 rgba(220,255,230,.5), inset 0 -2px 0 rgba(10,60,30,.4); }
+  .rite .pts { box-shadow:0 0 0 3px #170202, 0 0 0 4px rgba(212,175,55,.45),
+    inset 0 0 12px rgba(212,175,55,.25); }
+  .rite.done .pts { box-shadow:0 0 0 3px #170202, 0 0 0 4px rgba(120,220,160,.5),
+    inset 0 0 12px rgba(120,220,160,.2); }
+  .meter i.on { background:linear-gradient(180deg,#ffe98a,#d4af37 60%,#a87e1c);
+    box-shadow:0 0 8px rgba(212,175,55,.55); }
+  .ticket input:focus { box-shadow:0 8px 16px -10px rgba(255,150,50,.45); }
+
+  /* CTA clears the ticket's carved corner flourishes */
+  #ctaBtn { width:calc(100% - 52px); margin:20px 26px 0; }
+
+  /* entrance gate leaves — carved inner frame with diamond studs on the corners */
+  #gate .leaf:after { content:""; position:absolute; inset:16px; pointer-events:none;
+    border:1px solid rgba(212,175,55,.4);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.6), inset 0 0 44px rgba(0,0,0,.45);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 L10 5 L5 10 L0 5 Z' fill='%23d4af37'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 L10 5 L5 10 L0 5 Z' fill='%23d4af37'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 L10 5 L5 10 L0 5 Z' fill='%23d4af37'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 L10 5 L5 10 L0 5 Z' fill='%23d4af37'/%3E%3C/svg%3E");
+    background-size:9px 9px; background-repeat:no-repeat;
+    background-position:-4px -4px, calc(100% + 4px) -4px, -4px calc(100% + 4px), calc(100% + 4px) calc(100% + 4px); }
+
+  /* footer — ember divider: hairlines meeting a gold diamond */
+  footer::before { content:""; display:block; width:230px; height:14px; margin:0 auto 18px;
+    background:
+      linear-gradient(90deg, transparent, rgba(212,175,55,.55)) left center / calc(50% - 15px) 1px no-repeat,
+      linear-gradient(90deg, rgba(212,175,55,.55), transparent) right center / calc(50% - 15px) 1px no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 L10 5 L5 10 L0 5 Z' fill='%23d4af37'/%3E%3C/svg%3E") center / 11px 11px no-repeat; }
+
+  @media (max-width: 760px) {
+    .cnr { width:36px; height:36px; }
+    .cnr.scr { width:42px; height:42px; }
+    .cnr.scr.tl { top:30px; left:30px; } .cnr.scr.tr { top:30px; right:30px; }
+    .cnr.scr.bl { bottom:30px; left:30px; } .cnr.scr.br { bottom:30px; right:30px; }
+    .bill .cnr.tl { top:20px; left:16px; } .bill .cnr.tr { top:20px; right:16px; }
+    .bill .cnr.bl { bottom:20px; left:16px; } .bill .cnr.br { bottom:20px; right:16px; }
+    .bill h4::before, .bill h4::after { width:38px; }
+    .crest { width:34px; height:48px; }
+  }
+
   /* ===== MOBILE ===== */
   @media (max-width: 760px) {
     .screen { height:88vh; min-height:560px; }
     .screen h1 { font-size:40px; letter-spacing:8px; }
     .screen .tag { font-size:15.5px; }
-    .screen .center { padding-bottom:72px; }
+    .screen .center { padding-bottom:88px; }
     .seal { width:64px; height:64px; top:16px; right:16px; }
+    .handle { top:42px; right:88px; font-size:12.5px; letter-spacing:1.8px; }
     .side-title { display:none; }
     .split { flex-direction:column; gap:42px; padding:52px 20px 8px; }
     .left p.big { font-size:25px; }
     .left p.small { font-size:15px; }
     .rite { flex-wrap:wrap; }
-    .ticket { width:100%; transform:rotate(-1deg); padding:24px 22px 20px; }
+    .ticket { width:100%; transform:rotate(-1deg); padding:24px 22px 26px; }
+    .ticket .admit { font-size:10.5px; letter-spacing:3px; }
+    .ticket h2 { font-size:22px; letter-spacing:3px; }
+    #ctaBtn { width:calc(100% - 60px); margin:20px 30px 0; }
     .cast { padding:58px 20px 0; }
     .cast h3 { font-size:28px; letter-spacing:6px; }
     .wall { height:auto; display:flex; flex-direction:column; gap:28px; }
     .fig { position:static; }
     .fig img { width:76% !important; height:auto !important; }
-    .bill { margin:34px 14px 0; padding:36px 22px 28px; }
+    .bill { margin:34px 14px 0; padding:36px 22px 66px; }
     .bill .row { font-size:15.5px; }
   }
 </style>
 </head>
 <body>
 
+  <!-- ornament sprite: carved corner flourish + gunungan crest -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
+    <symbol id="orn-corner" viewBox="0 0 48 48">
+      <g fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round">
+        <path d="M3 45 V16 Q3 3 16 3 H45" opacity=".85"/>
+        <path d="M9 45 V20 Q9 9 20 9 H45" opacity=".45"/>
+        <path d="M17 30 C10 24 10 14 17 9 C19 13 19 16 17 19 C21 17 24 18 27 21 C23 26 20 28 17 30 Z" fill="#d4af37" stroke="none" opacity=".9"/>
+        <circle cx="33" cy="9" r="1.7" fill="#d4af37" stroke="none"/>
+        <circle cx="9" cy="33" r="1.7" fill="#d4af37" stroke="none"/>
+        <path d="M30 30 l3.5 3.5 L30 37 l-3.5 -3.5 Z" fill="#d4af37" stroke="none" opacity=".8"/>
+      </g>
+    </symbol>
+    <symbol id="orn-gunungan" viewBox="0 0 100 140">
+      <g fill="none" stroke="currentColor" stroke-width="2.4">
+        <path d="M50 4 C60 28 84 46 88 74 C91 97 82 119 66 130 L34 130 C18 119 9 97 12 74 C16 46 40 28 50 4 Z"/>
+        <path d="M50 34 C56 48 68 58 70 74 C71 88 65 100 57 106 L43 106 C35 100 29 88 30 74 C32 58 44 48 50 34 Z"/>
+        <circle cx="50" cy="76" r="5"/>
+      </g>
+    </symbol>
+  </defs></svg>
+
   <!-- THE SCREEN -->
   <section class="screen">
-    <img class="stage" src="img/kelir.jpg" alt="The shadow screen">
+    <img class="stage" src="kelir-prereveal.jpg" alt="The shadow screen">
     <div class="shade"></div>
+    <svg class="cnr scr tl" aria-hidden="true"><use href="#orn-corner"/></svg>
+    <svg class="cnr scr tr" aria-hidden="true"><use href="#orn-corner"/></svg>
+    <svg class="cnr scr bl" aria-hidden="true"><use href="#orn-corner"/></svg>
+    <svg class="cnr scr br" aria-hidden="true"><use href="#orn-corner"/></svg>
     <div class="glow g1"></div><div class="glow g2"></div>
     <span class="ember" style="left:12%; animation-delay:0s;"></span>
     <span class="ember" style="left:22%; animation-delay:2.4s;"></span>
     <span class="ember" style="left:48%; animation-delay:4.1s;"></span>
     <span class="ember" style="left:71%; animation-delay:1.2s;"></span>
     <span class="ember" style="left:85%; animation-delay:5.3s;"></span>
-    <div class="side-title">A SHADOW THEATRE COLLECTION — ROBINHOOD CHAIN</div>
-    <img class="seal" src="img/seal.webp" alt="Shadow Court seal">
+    <a class="handle" href="https://x.com/Shadowcourt_RH" target="_blank" rel="noopener">@Shadowcourt_RH</a>
     <div class="center">
+      <svg class="crest" aria-hidden="true"><use href="#orn-gunungan"/></svg>
       <h1 class="gold">SHADOW<br>COURT</h1>
-      <p class="tag">One thousand shadows. One screen. No second show.</p>
-      <p class="scroll">▼ &nbsp;THE SHOW IS ABOUT TO BEGIN&nbsp; ▼</p>
     </div>
   </section>
 
@@ -219,31 +375,29 @@
   <section class="split">
     <div class="left">
       <p class="kick">THE HOUSE RULES</p>
-      <p class="big">The doors do not open twice. <em>One wallet, one seat</em> — and when the candles are lit, whoever is not inside stays in the dark.</p>
-      <p class="small">Complete the four rites below and the ticket opens. Every entry is screened one by one — holders of The Hooded Agents are seated first, and empty wallets are turned away before they ever see the screen. Never share your seed phrase; the court will never ask for it.</p>
 
       <div class="rites">
         <div class="rite" id="task-follow">
           <div class="num">i.</div>
-          <div class="what"><div class="t">Follow the court</div><div class="s">@Shadowcourt_RH on X — every announcement lands there first</div></div>
+          <div class="what"><div class="t">Follow</div></div>
           <div class="pts">+10 PTS</div>
           <a class="go" data-task="follow" href="https://x.com/Shadowcourt_RH" target="_blank" rel="noopener">OPEN</a>
         </div>
         <div class="rite" id="task-like">
           <div class="num">ii.</div>
-          <div class="what"><div class="t">Like the pinned post</div><div class="s">The pinned post on the court's profile</div></div>
+          <div class="what"><div class="t">Like</div></div>
           <div class="pts">+10 PTS</div>
           <a class="go" data-task="like" href="https://x.com/Shadowcourt_RH/status/2127368277647372531" target="_blank" rel="noopener">OPEN</a>
         </div>
         <div class="rite" id="task-retweet">
           <div class="num">iii.</div>
-          <div class="what"><div class="t">Repost the pinned post</div><div class="s">Carry the shadow into your own corner of the timeline</div></div>
+          <div class="what"><div class="t">Repost</div></div>
           <div class="pts">+10 PTS</div>
           <a class="go" data-task="retweet" href="https://x.com/intent/retweet?tweet_id=2127368277647372531" target="_blank" rel="noopener">OPEN</a>
         </div>
         <div class="rite" id="task-post">
           <div class="num">iv.</div>
-          <div class="what"><div class="t">Post the summons</div><div class="s">One tap — post it, then paste its link in the ticket</div></div>
+          <div class="what"><div class="t">Post</div></div>
           <div class="pts">+10 PTS</div>
           <a class="go" data-task="post" id="postGo" href="#" target="_blank" rel="noopener">OPEN</a>
         </div>
@@ -251,22 +405,25 @@
     </div>
 
     <form class="ticket" id="joinForm" autocomplete="off">
+      <svg class="cnr tl" aria-hidden="true"><use href="#orn-corner"/></svg>
+      <svg class="cnr tr" aria-hidden="true"><use href="#orn-corner"/></svg>
+      <svg class="cnr bl" aria-hidden="true"><use href="#orn-corner"/></svg>
+      <svg class="cnr br" aria-hidden="true"><use href="#orn-corner"/></svg>
       <div class="admit"><span>ADMIT ONE</span><span>1,000 SEATS</span></div>
       <h2>REQUEST A SEAT</h2>
       <div class="meter" id="meter"><i></i><i></i><i></i><i></i></div>
       <div class="ptsline"><span id="ptsEarned">0</span> PTS EARNED</div>
-      <p class="locknote" id="formLock">Finish all four rites — then this ticket opens.</p>
+      <p class="locknote" id="formLock"></p>
       <label>YOUR POST — PROOF</label>
       <input id="postInput" type="text" placeholder="https://x.com/you/status/..." spellcheck="false">
       <button id="verifyBtn" type="button">VERIFY MY POST</button>
-      <p class="poststat" id="postStat">Post the summons (rite iv), then paste its link here. The form below opens once your post checks out.</p>
+      <p class="poststat" id="postStat"></p>
       <label>X USERNAME</label>
       <input id="xInput" type="text" placeholder="@yourhandle" maxlength="16" spellcheck="false" disabled>
       <label>EVM WALLET</label>
       <input id="wInput" type="text" placeholder="0x..." maxlength="42" spellcheck="false" disabled>
       <div class="msg" id="msg"></div>
       <button id="ctaBtn" type="submit" disabled><span id="ctaTxt">FINISH THE RITES FIRST</span></button>
-      <p class="fine">One entry per person. Duplicate and borrowed identities lose their seat without appeal.</p>
     </form>
   </section>
 
@@ -274,16 +431,19 @@
   <!-- PLAYBILL -->
   <div class="gunungan" aria-hidden="true"><svg viewBox="0 0 100 140"><g fill="none" stroke="#d4af37" stroke-width="2.4"><path d="M50 4 C60 28 84 46 88 74 C91 97 82 119 66 130 L34 130 C18 119 9 97 12 74 C16 46 40 28 50 4 Z"/><path d="M50 34 C56 48 68 58 70 74 C71 88 65 100 57 106 L43 106 C35 100 29 88 30 74 C32 58 44 48 50 34 Z"/><circle cx="50" cy="76" r="5"/></g></svg></div>
   <section class="bill">
+    <svg class="cnr tl" aria-hidden="true"><use href="#orn-corner"/></svg>
+    <svg class="cnr tr" aria-hidden="true"><use href="#orn-corner"/></svg>
+    <svg class="cnr bl" aria-hidden="true"><use href="#orn-corner"/></svg>
+    <svg class="cnr br" aria-hidden="true"><use href="#orn-corner"/></svg>
+    <svg class="billcrest" aria-hidden="true"><use href="#orn-gunungan"/></svg>
     <h4>— PROGRAMME —</h4>
-    <div class="row"><span class="k">SUPPLY</span><span class="dots"></span><span class="v">1,000 pieces</span></div>
-    <div class="row"><span class="k">PER WALLET</span><span class="dots"></span><span class="v">1 seat, hard cap</span></div>
-    <div class="row"><span class="k">ADMISSION</span><span class="dots"></span><span class="v">From the waitlist</span></div>
-    <div class="row"><span class="k">PUBLIC SALE</span><span class="dots"></span><span class="v">Only if seats remain</span></div>
-    
+    <div class="row"><span class="k">SUPPLY</span><span class="dots"></span><span class="v">1,000</span></div>
+    <div class="row"><span class="k">PER WALLET</span><span class="dots"></span><span class="v">1</span></div>
+    <div class="row"><span class="k">ADMISSION</span><span class="dots"></span><span class="v">Waitlist</span></div>
     <div class="row"><span class="k">STAGE</span><span class="dots"></span><span class="v">Robinhood Chain</span></div>
   </section>
 
-  <footer>SHADOW COURT — A SHADOW THEATRE COLLECTION<br>THE DOORS DO NOT OPEN TWICE</footer>
+  <footer></footer>
 
 <script>
 (function(){
