@@ -324,6 +324,19 @@
     .bill { margin:34px 14px 0; padding:36px 22px 66px; }
     .bill .row { font-size:15.5px; }
   }
+
+  /* ===== V5 — CHECKS NOT POINTS + ROW BALANCE ===== */
+  .ptsline { display:none; }
+  .rite.done .pts { border-color:rgba(212,175,55,.7);
+    box-shadow:0 0 0 3px #170202, 0 0 0 4px rgba(212,175,55,.65),
+    inset 0 0 12px rgba(212,175,55,.3); }
+  .rite.done .pts::after { content:"\2713"; font-size:23px; line-height:1; font-weight:700;
+    color:#f6e27a; text-shadow:0 0 10px rgba(246,226,122,.55); }
+  @media (max-width: 760px) {
+    .split { align-items:stretch; }
+    .left { width:100%; }
+    .rite { flex-wrap:nowrap; gap:12px; }
+  }
 </style>
 </head>
 <body>
@@ -380,25 +393,25 @@
         <div class="rite" id="task-follow">
           <div class="num">i.</div>
           <div class="what"><div class="t">Follow</div></div>
-          <div class="pts">+10 PTS</div>
+          <div class="pts"></div>
           <a class="go" data-task="follow" href="https://x.com/Shadowcourt_RH" target="_blank" rel="noopener">OPEN</a>
         </div>
         <div class="rite" id="task-like">
           <div class="num">ii.</div>
           <div class="what"><div class="t">Like</div></div>
-          <div class="pts">+10 PTS</div>
+          <div class="pts"></div>
           <a class="go" data-task="like" href="https://x.com/Shadowcourt_RH/status/2127368277647372531" target="_blank" rel="noopener">OPEN</a>
         </div>
         <div class="rite" id="task-retweet">
           <div class="num">iii.</div>
           <div class="what"><div class="t">Repost</div></div>
-          <div class="pts">+10 PTS</div>
+          <div class="pts"></div>
           <a class="go" data-task="retweet" href="https://x.com/intent/retweet?tweet_id=2127368277647372531" target="_blank" rel="noopener">OPEN</a>
         </div>
         <div class="rite" id="task-post">
           <div class="num">iv.</div>
           <div class="what"><div class="t">Post</div></div>
-          <div class="pts">+10 PTS</div>
+          <div class="pts"></div>
           <a class="go" data-task="post" id="postGo" href="#" target="_blank" rel="noopener">OPEN</a>
         </div>
       </div>
@@ -412,7 +425,7 @@
       <div class="admit"><span>ADMIT ONE</span><span>1,000 SEATS</span></div>
       <h2>REQUEST A SEAT</h2>
       <div class="meter" id="meter"><i></i><i></i><i></i><i></i></div>
-      <div class="ptsline"><span id="ptsEarned">0</span> PTS EARNED</div>
+      <div class="ptsline" hidden><span id="ptsEarned"></span></div>
       <p class="locknote" id="formLock"></p>
       <label>YOUR POST — PROOF</label>
       <input id="postInput" type="text" placeholder="https://x.com/you/status/..." spellcheck="false">
@@ -516,7 +529,6 @@
       if (row) row.classList.toggle("done", !!done[k]);
     }
     var p = ptsTotal();
-    document.getElementById("ptsEarned").textContent = p;
     var segs = document.querySelectorAll("#meter i");
     var lit = Math.round(p / 10);
     for (var i = 0; i < segs.length; i++) segs[i].classList.toggle("on", i < lit);
