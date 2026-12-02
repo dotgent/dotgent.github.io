@@ -103,13 +103,23 @@
     flex:0 0 auto; width:104px; cursor:pointer; text-align:center;
     transition: transform .25s ease;
   }
+  .puppet .artwrap{ position:relative; width:104px; height:138px; }
+  .puppet .artwrap .slot{
+    width:104px; height:138px; display:block; overflow:hidden;
+    border-radius:52px 52px 8px 8px;
+    border:1px solid rgba(201,162,39,.16);
+    background:linear-gradient(180deg, rgba(46,8,14,.5), rgba(10,2,5,.78));
+  }
+  .puppet .artwrap .slot svg{ display:block; width:100%; height:100%; }
   .puppet img{
+    position:absolute; left:0; top:0;
     width:104px; height:138px; object-fit:cover; display:block;
     border-radius:52px 52px 8px 8px;
     border:1px solid rgba(201,162,39,.25);
     filter:saturate(.92) brightness(.94);
-    transition: all .25s ease;
+    opacity:0; transition:all .25s ease;
   }
+  .puppet img.on{ opacity:1 }
   .puppet .no{ margin-top:7px; font-size:10px; letter-spacing:.24em; color:rgba(232,220,192,.55); }
   .puppet .lk{ margin-top:3px; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-hi); }
   .puppet:hover{ transform:translateY(-5px) }
@@ -351,16 +361,57 @@ var SEL = {
   pendingReward: '0x12f7086c', stakedTokensOf: '0xab08d4fc',
   stakes: '0xd5a44f86', tierDailyRate: '0x8f026472'
 };
-var SAMPLE = [
-  { id: 7,   img: 'assets/nft/0007.jpg' }, { id: 42,  img: 'assets/nft/0042.jpg' },
-  { id: 117, img: 'assets/nft/0117.jpg' }, { id: 233, img: 'assets/nft/0233.jpg' },
-  { id: 512, img: 'assets/nft/0512.jpg' }, { id: 666, img: 'assets/nft/0666.jpg' },
-  { id: 815, img: 'assets/nft/0815.jpg' }, { id: 994, img: 'assets/nft/0994.jpg' }
+/* Real per-token art: tokenURI = ipfs://<META_CID>/<tokenId>; the metadata's
+   "image" field points at that token's own art. Never substitute another
+   token's image — on any failure the ghost silhouette stays. */
+var META_CID = 'QmXZmbLdPK9hA2HyiWQM14Xa2qvZYhfyvUbhorfD5vqMDh';
+var GATEWAYS = [
+  'https://gateway.pinata.cloud/ipfs/',
+  'https://ipfs.io/ipfs/',
+  'https://dweb.link/ipfs/'
 ];
-var KNOWN_IMG = { 7:0, 42:1, 117:2, 233:3, 512:4, 666:5, 815:6, 994:7 };
-function imgFor(id){
-  var k = KNOWN_IMG[id];
-  return SAMPLE[k !== undefined ? k : (Math.abs(id) % SAMPLE.length)].img;
+function ipfsPath(uri){
+  return String(uri || '').replace(/^ipfs:\/\//, '').replace(/^\/?ipfs\//, '');
+}
+function gwUrl(uri, g){ return GATEWAYS[g || 0] + ipfsPath(uri); }
+var IMG_CACHE_KEY = 'sc_img_' + NFT_CONTRACT.toLowerCase();
+var imgCache = {};
+try { imgCache = JSON.parse(localStorage.getItem(IMG_CACHE_KEY) || '{}') || {}; } catch(e){ imgCache = {}; }
+function saveImgCache(){
+  try { localStorage.setItem(IMG_CACHE_KEY, JSON.stringify(imgCache)); } catch(e){ /* private mode */ }
+}
+var imgPending = {};
+var artSlots = 0, artQueue = [];
+function artAcquire(){
+  if (artSlots < 8){ artSlots++; return Promise.resolve(); }
+  return new Promise(function(res){ artQueue.push(res); });
+}
+function artRelease(){
+  var next = artQueue.shift();
+  if (next) next(); else artSlots--;
+}
+async function fetchArt(id){
+  if (imgCache[id]) return imgCache[id];
+  if (imgPending[id]) return imgPending[id];
+  imgPending[id] = (async function(){
+    await artAcquire();
+    try {
+      for (var g = 0; g < GATEWAYS.length; g++){
+        try {
+          var r = await fetch(gwUrl(META_CID + '/' + id, g));
+          if (!r.ok) continue;
+          var m = await r.json();
+          if (m && m.image){
+            var url = gwUrl(m.image, g);
+            imgCache[id] = url; saveImgCache();
+            return url;
+          }
+        } catch(e){ /* try the next gateway */ }
+      }
+      return null;
+    } finally { artRelease(); }
+  })();
+  return imgPending[id];
 }
 var TIER_OF_DAYS = { 7: 0, 30: 1, 90: 2 };
 var state = {
@@ -374,12 +425,25 @@ var lineup = document.getElementById('lineup');
 var noteEl = document.getElementById('lineupNote');
 function note(t){ noteEl.textContent = t; }
 
+var GHOST_SVG = '<svg viewBox="0 0 104 138" aria-hidden="true">' +
+  '<path d="M52 10 C60 38 84 54 86 84 C87 100 81 114 74 124 L30 124 C23 114 17 100 18 84 C20 54 44 38 52 10 Z" fill="rgba(3,0,2,.9)"/>' +
+  '<path d="M52 27 C58 47 73 59 74 82 C74 94 70 104 66 111 L38 111 C34 104 30 94 30 82 C31 59 46 47 52 27 Z" fill="none" stroke="rgba(201,162,39,.15)"/>' +
+  '<rect x="48" y="124" width="8" height="7" fill="rgba(3,0,2,.9)"/>' +
+  '</svg>';
 function puppetEl(id, seated, lkText){
   var d = document.createElement('div');
   d.className = 'puppet' + (seated ? ' seated' : '') + (state.selected.has(id) ? ' sel' : '');
   d.dataset.id = id;
-  d.innerHTML = '<img src="' + imgFor(id) + '" alt="Shadow Court #' + id + '"><div class="no">#' + id + '</div>' +
+  d.innerHTML = '<div class="artwrap"><div class="slot">' + GHOST_SVG + '</div>' +
+    '<img alt="Shadow Court #' + id + '"></div><div class="no">#' + id + '</div>' +
     (lkText ? '<div class="lk">' + lkText + '</div>' : '');
+  var img = d.querySelector('img');
+  img.onload = function(){ img.classList.add('on'); };
+  img.onerror = function(){ img.classList.remove('on'); img.removeAttribute('src'); };
+  if (imgCache[id]){ img.src = imgCache[id]; }
+  else {
+    fetchArt(id).then(function(url){ if (url && d.isConnected) img.src = url; });
+  }
   d.onclick = function(){
     if (state.busy) return;
     if (state.selected.has(id)) state.selected.delete(id); else state.selected.add(id);
@@ -390,11 +454,7 @@ function puppetEl(id, seated, lkText){
 function ghostEl(){
   var d = document.createElement('div');
   d.className = 'ghost';
-  d.innerHTML = '<div class="slot"><svg viewBox="0 0 104 138" aria-hidden="true">' +
-    '<path d="M52 10 C60 38 84 54 86 84 C87 100 81 114 74 124 L30 124 C23 114 17 100 18 84 C20 54 44 38 52 10 Z" fill="rgba(3,0,2,.9)"/>' +
-    '<path d="M52 27 C58 47 73 59 74 82 C74 94 70 104 66 111 L38 111 C34 104 30 94 30 82 C31 59 46 47 52 27 Z" fill="none" stroke="rgba(201,162,39,.15)"/>' +
-    '<rect x="48" y="124" width="8" height="7" fill="rgba(3,0,2,.9)"/>' +
-    '</svg></div>';
+  d.innerHTML = '<div class="slot">' + GHOST_SVG + '</div>';
   return d;
 }
 function renderGhosts(){
