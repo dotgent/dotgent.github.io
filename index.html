@@ -156,6 +156,27 @@
     box-shadow:0 0 0 1px rgba(201,162,39,.55), 0 8px 22px rgba(0,0,0,.5);
     filter:none;
   }
+  /* seated badge — readable at a glance, sits on the art itself */
+  .puppet .badge{
+    position:absolute; top:8px; left:50%; transform:translateX(-50%); z-index:2;
+    white-space:nowrap; pointer-events:none;
+    font-size:8.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:#1c0d02; background:linear-gradient(180deg, #e5c558, #a37f16);
+    border:1px solid var(--gold-hi); border-radius:999px; padding:3px 8px;
+    box-shadow:0 2px 10px rgba(0,0,0,.55);
+  }
+  .puppet .badge.free{
+    color:var(--gold-hi); background:rgba(10,3,5,.88); border-color:var(--gold);
+    box-shadow:0 0 14px rgba(201,162,39,.35);
+  }
+  .puppet .earn{ margin-top:3px; font-size:8.5px; letter-spacing:.1em; color:rgba(232,220,192,.78); }
+  .puppet.locked{ cursor:default; }
+  .puppet.locked:hover{ transform:none; }
+  .puppet.locked:hover img{ border-color:var(--gold) }
+  .grouplbl{
+    font-size:9px; letter-spacing:.34em; text-transform:uppercase;
+    color:rgba(201,162,39,.7); margin:12px 0 0;
+  }
   .lineup-note{ font-size:11px; font-style:italic; color:rgba(232,220,192,.45); margin-top:2px; }
 
   /* empty silhouette slots — the court before a wallet arrives */
@@ -255,6 +276,11 @@
 <main class="stage">
   <section>
     <div class="lbl">Your Court — <b id="selCount">0 seated</b></div>
+    <div id="seatedGroup" style="display:none">
+      <div class="grouplbl">Seated in the Court</div>
+      <div class="lineup" id="lineupSeated"></div>
+    </div>
+    <div class="grouplbl" id="handGroup" style="display:none">In Hand</div>
     <div class="lineup" id="lineup"></div>
     <div class="lineup-note" id="lineupNote">Connect your wallet to bring your court in.</div>
     <div class="actions">
@@ -457,13 +483,36 @@ var GHOST_SVG = '<svg viewBox="0 0 104 138" aria-hidden="true">' +
   '<path d="M52 27 C58 47 73 59 74 82 C74 94 70 104 66 111 L38 111 C34 104 30 94 30 82 C31 59 46 47 52 27 Z" fill="none" stroke="rgba(201,162,39,.15)"/>' +
   '<rect x="48" y="124" width="8" height="7" fill="rgba(3,0,2,.9)"/>' +
   '</svg>';
-function puppetEl(id, seated, lkText){
+var TIER_DAYS = [7, 30, 90];
+function fmtCountdown(lockEnd){
+  var rem = lockEnd - Math.floor(Date.now() / 1000);
+  if (rem <= 0) return 'Lock ended';
+  var d = Math.floor(rem / 86400), h = Math.floor(rem % 86400 / 3600),
+      m = Math.floor(rem % 3600 / 60), s = rem % 60;
+  function p2(n){ return String(n).padStart(2, '0'); }
+  return d + 'd ' + p2(h) + ':' + p2(m) + ':' + p2(s);
+}
+function puppetEl(id, s){
+  var seated = !!s;
+  var now = Math.floor(Date.now() / 1000);
+  var free = seated && s.lockEnd <= now;
   var d = document.createElement('div');
-  d.className = 'puppet' + (seated ? ' seated' : '') + (state.selected.has(id) ? ' sel' : '');
+  d.className = 'puppet' + (seated ? ' seated' : '') + (seated && !free ? ' locked' : '') +
+    (state.selected.has(id) ? ' sel' : '');
   d.dataset.id = id;
-  d.innerHTML = '<div class="artwrap"><div class="slot">' + GHOST_SVG + '</div>' +
-    '<img alt="Shadow Court #' + id + '"></div><div class="no">#' + id + '</div>' +
-    (lkText ? '<div class="lk">' + lkText + '</div>' : '');
+  var inner = '<div class="artwrap"><div class="slot">' + GHOST_SVG + '</div>' +
+    '<img alt="Shadow Court #' + id + '">';
+  if (seated){
+    inner += '<div class="badge' + (free ? ' free' : '') + '" data-badge="' + id + '">' +
+      (free ? 'Free — Ready' : 'Seated · ' + TIER_DAYS[s.tier] + 'D') + '</div>';
+  }
+  inner += '</div><div class="no">#' + id + '</div>';
+  if (seated){
+    inner += '<div class="lk" data-cd="' + id + '" data-lockend="' + s.lockEnd + '">' +
+      fmtCountdown(s.lockEnd) + '</div>' +
+      '<div class="earn" data-earn="' + id + '">+' + fmtDALANG(s.pending || 0n) + ' DALANG</div>';
+  }
+  d.innerHTML = inner;
   var img = d.querySelector('img');
   img.onload = function(){ img.classList.add('on'); };
   img.onerror = function(){ img.classList.remove('on'); img.removeAttribute('src'); };
@@ -473,6 +522,10 @@ function puppetEl(id, seated, lkText){
   }
   d.onclick = function(){
     if (state.busy) return;
+    var st = state.staked.get(id);
+    /* a seated puppet is never stake-selectable; while its lock runs the
+       click is dead entirely. Once free it may be selected for Unstake. */
+    if (st && st.lockEnd > Math.floor(Date.now() / 1000)) return;
     if (state.selected.has(id)) state.selected.delete(id); else state.selected.add(id);
     d.classList.toggle('sel'); sync();
   };
@@ -486,18 +539,17 @@ function ghostEl(){
 }
 function renderGhosts(){
   lineup.innerHTML = '';
+  document.getElementById('seatedGroup').style.display = 'none';
+  document.getElementById('handGroup').style.display = 'none';
   for (var i = 0; i < 8; i++) lineup.appendChild(ghostEl());
 }
-function lockText(s){
-  var now = Math.floor(Date.now() / 1000);
-  if (s.lockEnd <= now) return 'Free';
-  var d = Math.ceil((s.lockEnd - now) / 86400);
-  return d + (d === 1 ? ' day left' : ' days left');
-}
 function renderCourt(){
-  lineup.innerHTML = '';
-  state.owned.forEach(function(id){ lineup.appendChild(puppetEl(id, false, '')); });
-  state.staked.forEach(function(s, id){ lineup.appendChild(puppetEl(id, true, lockText(s))); });
+  var seatedLineup = document.getElementById('lineupSeated');
+  lineup.innerHTML = ''; seatedLineup.innerHTML = '';
+  state.staked.forEach(function(s, id){ seatedLineup.appendChild(puppetEl(id, s)); });
+  state.owned.forEach(function(id){ lineup.appendChild(puppetEl(id, null)); });
+  document.getElementById('seatedGroup').style.display = state.staked.size ? '' : 'none';
+  document.getElementById('handGroup').style.display = state.loaded ? '' : 'none';
 }
 renderGhosts();
 
@@ -674,12 +726,41 @@ async function refreshPending(){
     for (var i = 0; i < ids.length; i++){
       var pr = await call(STAKING, SEL.pendingReward + encU(ids[i]));
       var s = state.staked.get(ids[i]); if (s) s.pending = BigInt(pr);
+      var earnEl = document.querySelector('[data-earn="' + ids[i] + '"]');
+      if (earnEl && s) earnEl.textContent = '+' + fmtDALANG(s.pending) + ' DALANG';
       await sleep(150);
     }
     updateEarned(); sync();
   } catch(e){ /* quiet */ }
 }
-setInterval(refreshPending, 25000);
+/* Live countdowns ride the same single page timer as the earned refresh:
+   text flips every second, the chain re-read stays on its 25s cadence.
+   When a lock reaches zero the card's badge flips to FREE — READY and the
+   card becomes selectable for Unstake — no manual refresh needed. */
+function tickCountdowns(){
+  if (!state.staked.size) return;
+  var now = Math.floor(Date.now() / 1000), flipped = false;
+  document.querySelectorAll('[data-cd]').forEach(function(el){
+    var end = +el.dataset.lockend;
+    var txt = fmtCountdown(end);
+    if (el.textContent !== txt) el.textContent = txt;
+    if (end <= now){
+      var badge = document.querySelector('[data-badge="' + el.dataset.cd + '"]');
+      if (badge && !badge.classList.contains('free')){
+        badge.classList.add('free'); badge.textContent = 'Free — Ready';
+        var card = badge.closest('.puppet');
+        if (card) card.classList.remove('locked');
+        flipped = true;
+      }
+    }
+  });
+  if (flipped) sync();
+}
+var tickN = 0;
+setInterval(function(){
+  tickCountdowns();
+  if (++tickN >= 25){ tickN = 0; refreshPending(); }
+}, 1000);
 
 /* ================= global court count (Staked − Unstaked events) ================= */
 var STAKED_TOPIC = '0xc55a141bb9859a7cecca1e62080a9924ba8694796e7862ac054d08e57753ec63';
