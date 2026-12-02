@@ -374,16 +374,17 @@
 
 /* ================= court state ================= */
 var NFT_CONTRACT = '0x33d37f21ba4ea454cac5597086ae6749794d68f8';
-var STAKING = '0x78801b13ecefcc657f7cb93a982e16a6dc210621';
+var STAKING = '0x51df62f014d2ad993dabbfe722fee5a9de796b68';
 var DALANG = '0xb44f858982cdc480637f5e4a267f7edcae73ddd6';
 var RPC_URL = 'https://rpc.mainnet.chain.robinhood.com';
 var CHAIN_ID = 4663, CHAIN_HEX = '0x1237';
 var SCAN_FROM = 127000000, SCAN_CHUNK = 500000;
+var COURT_FROM = 128100000; /* staking V2 deploy block range start (global count) */
 var TRANSFER_TOPIC = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
 var SEL = {
   balanceOf: '0x70a08231', ownerOf: '0x6352211e',
-  isApprovedForAll: '0xe985e9c5', setApprovalForAll: '0xa22cb465',
-  stake: '0x10087fb1', unstake: '0x2e17de78', claimAll: '0xd1058e59',
+  safeTransferFrom: '0xb88d4fde',
+  unstake: '0x2e17de78', claimAll: '0xd1058e59',
   pendingReward: '0x12f7086c', stakedTokensOf: '0xab08d4fc',
   stakes: '0xd5a44f86', tierDailyRate: '0x8f026472'
 };
@@ -685,7 +686,7 @@ var STAKED_TOPIC = '0xc55a141bb9859a7cecca1e62080a9924ba8694796e7862ac054d08e577
 var UNSTAKED_TOPIC = '0x7fc4727e062e336010f2c282598ef5f14facb3de68cf8195c2f23e1454b2b74e';
 async function countEvents(topic, latest){
   var jobs = [];
-  for (var from = SCAN_FROM; from <= latest; from += SCAN_CHUNK){
+  for (var from = COURT_FROM; from <= latest; from += SCAN_CHUNK){
     (function(f){
       var to = Math.min(f + SCAN_CHUNK - 1, latest);
       jobs.push(rpc('eth_getLogs', [{ address: STAKING,
@@ -741,24 +742,33 @@ async function sendTx(to, data){
   return hash;
 }
 
+/* Staking V2 is a deposit court: the holder sends each NFT to the contract
+   himself with safeTransferFrom(from, to, tokenId, data) — data is a single
+   tier byte. No approval step exists (a contract pull is what the NFT's
+   transfer validator blocks). One transaction per puppet, in order. */
+function encTierByte(t){ return t.toString(16).padStart(2, '0').padEnd(64, '0'); }
+function stakeCalldata(id){
+  return SEL.safeTransferFrom + encA(state.wallet) + encA(STAKING) +
+    encU(id) + encU(128) + encU(1) + encTierByte(state.tier);
+}
 async function doStake(){
   if (!state.wallet){ connectWallet(); return; }
   var ids = selectedOwned();
   if (!ids.length || state.busy) return;
   state.busy = true; sync();
-  try {
-    var appr = await call(NFT_CONTRACT, SEL.isApprovedForAll + encA(state.wallet) + encA(STAKING));
-    if (BigInt(appr) === 0n){
-      toast('First, open the court gates in your wallet…');
-      await sendTx(NFT_CONTRACT, SEL.setApprovalForAll + encA(STAKING) + encU(1));
-    }
-    for (var i = 0; i < ids.length; i++){
-      toast('Seating #' + ids[i] + ' — ' + (i + 1) + ' of ' + ids.length + '…');
-      await sendTx(STAKING, SEL.stake + encU(ids[i]) + encU(state.tier));
-    }
+  var failed = null;
+  for (var i = 0; i < ids.length; i++){
+    toast('Sending #' + ids[i] + ' to the court — ' + (i + 1) + ' of ' + ids.length + '…');
+    try {
+      await sendTx(NFT_CONTRACT, stakeCalldata(ids[i]));
+    } catch(e){ failed = ids[i]; break; }
+  }
+  if (failed !== null){
+    toast('#' + failed + ' would not move. The seating stopped there.');
+  } else {
     toast('Seated. The court is watching.');
-    await loadCourt();
-  } catch(e){ toast('Closed. Nothing moved.'); }
+  }
+  await loadCourt();
   state.busy = false; sync();
 }
 async function doUnstake(){
