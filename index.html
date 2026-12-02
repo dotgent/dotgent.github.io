@@ -67,6 +67,26 @@
     margin-top:10px; font-style:italic; font-size:clamp(12px,1.4vw,15px);
     color:rgba(232,220,192,.66); letter-spacing:.12em;
   }
+  .court-stat{
+    margin-top:14px; font-size:10px; letter-spacing:.4em; text-transform:uppercase;
+    color:rgba(232,220,192,.5);
+  }
+  .court-stat b{ color:var(--gold-hi); font-weight:normal; }
+  .ca-row{
+    display:flex; align-items:center; gap:10px; margin-top:12px;
+    border:1px solid rgba(201,162,39,.22); border-radius:10px;
+    padding:9px 12px; background:rgba(201,162,39,.04);
+  }
+  .ca-label{ font-size:11px; letter-spacing:.22em; color:var(--gold-hi); }
+  .ca-addr{ font-size:12px; letter-spacing:.08em; color:rgba(232,220,192,.75); }
+  .ca-copy{
+    margin-left:auto; font-family:inherit; cursor:pointer;
+    font-size:10px; letter-spacing:.26em; text-transform:uppercase;
+    color:var(--gold-hi); background:rgba(201,162,39,.08);
+    border:1px solid var(--gold-dim); border-radius:8px; padding:7px 12px;
+    transition:all .25s ease;
+  }
+  .ca-copy:hover{ border-color:var(--gold) }
 
   /* ---------- the stage (staking altar) ---------- */
   .stage{
@@ -229,6 +249,7 @@
 <div class="inscription">
   <h1>The Staking Court</h1>
   <p>Seat your puppets in the court. While they sit, they earn.</p>
+  <div class="court-stat">The Court Holds — <b id="courtCount">… seated</b></div>
 </div>
 
 <main class="stage">
@@ -241,6 +262,11 @@
       <button class="btn btn-ghost" id="btnUnstake" disabled>Unstake</button>
     </div>
     <a class="btn btn-ghost btn-link" href="https://opensea.io/collection/shadowcourt" target="_blank" rel="noopener">Buy on OpenSea</a>
+    <div class="ca-row">
+      <span class="ca-label">$DALANG</span>
+      <span class="ca-addr">0xb44f…ddd6</span>
+      <button type="button" class="ca-copy" id="btnCopyCA">Copy CA</button>
+    </div>
   </section>
 
   <aside class="altar">
@@ -630,6 +656,7 @@ async function loadCourt(){
     note(state.owned.length + state.staked.size === 0
       ? 'No puppets answer to this wallet yet.'
       : state.days + ' days — ' + fmtDALANG(state.rates[state.tier]) + ' DALANG a day, each puppet.');
+    refreshCourtCount();
   } catch(e){
     if (shownFromCache){
       note(state.days + ' days — ' + fmtDALANG(state.rates[state.tier]) + ' DALANG a day, each puppet.');
@@ -652,6 +679,49 @@ async function refreshPending(){
   } catch(e){ /* quiet */ }
 }
 setInterval(refreshPending, 25000);
+
+/* ================= global court count (Staked − Unstaked events) ================= */
+var STAKED_TOPIC = '0xc55a141bb9859a7cecca1e62080a9924ba8694796e7862ac054d08e57753ec63';
+var UNSTAKED_TOPIC = '0x7fc4727e062e336010f2c282598ef5f14facb3de68cf8195c2f23e1454b2b74e';
+async function countEvents(topic, latest){
+  var jobs = [];
+  for (var from = SCAN_FROM; from <= latest; from += SCAN_CHUNK){
+    (function(f){
+      var to = Math.min(f + SCAN_CHUNK - 1, latest);
+      jobs.push(rpc('eth_getLogs', [{ address: STAKING,
+        fromBlock: '0x' + f.toString(16), toBlock: '0x' + to.toString(16),
+        topics: [topic] }]).catch(function(){ return []; }));
+    })(from);
+  }
+  var chunks = await Promise.all(jobs);
+  return chunks.reduce(function(n, logs){ return n + (logs ? logs.length : 0); }, 0);
+}
+async function refreshCourtCount(){
+  var el = document.getElementById('courtCount');
+  if (!el) return;
+  try {
+    var latest = parseInt(await rpc('eth_blockNumber', []), 16);
+    var both = await Promise.all([countEvents(STAKED_TOPIC, latest), countEvents(UNSTAKED_TOPIC, latest)]);
+    var n = Math.max(0, both[0] - both[1]);
+    el.textContent = n + ' seated';
+  } catch(e){ /* keep the last shown count */ }
+}
+refreshCourtCount();
+
+/* ================= DALANG contract address copy ================= */
+document.getElementById('btnCopyCA').onclick = async function(){
+  var btn = this;
+  try { await navigator.clipboard.writeText(DALANG); }
+  catch(e){
+    var ta = document.createElement('textarea');
+    ta.value = DALANG; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(_){ /* clipboard unavailable */ }
+    ta.remove();
+  }
+  btn.textContent = 'Copied';
+  setTimeout(function(){ btn.textContent = 'Copy CA'; }, 1600);
+};
 
 /* ================= transactions (via the connected wallet) ================= */
 async function waitReceipt(hash){
