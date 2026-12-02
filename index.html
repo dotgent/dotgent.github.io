@@ -128,6 +128,17 @@
   }
   .lineup-note{ font-size:11px; font-style:italic; color:rgba(232,220,192,.45); margin-top:2px; }
 
+  /* empty silhouette slots — the court before a wallet arrives */
+  .ghost{ flex:0 0 auto; width:104px; cursor:default; }
+  .ghost .slot{
+    width:104px; height:138px; display:block; overflow:hidden;
+    border-radius:52px 52px 8px 8px;
+    border:1px solid rgba(201,162,39,.16);
+    background:linear-gradient(180deg, rgba(46,8,14,.5), rgba(10,2,5,.78));
+  }
+  .ghost .slot svg{ display:block; width:100%; height:100%; }
+  .btn-link{ display:block; text-align:center; text-decoration:none; margin-top:12px; flex:none; }
+
   .actions{ display:flex; gap:12px; margin-top:16px; flex-wrap:wrap; }
   .btn{
     font-family:inherit; cursor:pointer; flex:1; min-width:130px;
@@ -219,6 +230,7 @@
       <button class="btn btn-gold" id="btnStake" disabled>Stake</button>
       <button class="btn btn-ghost" id="btnUnstake" disabled>Unstake</button>
     </div>
+    <a class="btn btn-ghost btn-link" href="https://opensea.io/collection/shadowcourt" target="_blank" rel="noopener">Buy on OpenSea</a>
   </section>
 
   <aside class="altar">
@@ -375,9 +387,19 @@ function puppetEl(id, seated, lkText){
   };
   return d;
 }
-function renderSamples(){
+function ghostEl(){
+  var d = document.createElement('div');
+  d.className = 'ghost';
+  d.innerHTML = '<div class="slot"><svg viewBox="0 0 104 138" aria-hidden="true">' +
+    '<path d="M52 10 C60 38 84 54 86 84 C87 100 81 114 74 124 L30 124 C23 114 17 100 18 84 C20 54 44 38 52 10 Z" fill="rgba(3,0,2,.9)"/>' +
+    '<path d="M52 27 C58 47 73 59 74 82 C74 94 70 104 66 111 L38 111 C34 104 30 94 30 82 C31 59 46 47 52 27 Z" fill="none" stroke="rgba(201,162,39,.15)"/>' +
+    '<rect x="48" y="124" width="8" height="7" fill="rgba(3,0,2,.9)"/>' +
+    '</svg></div>';
+  return d;
+}
+function renderGhosts(){
   lineup.innerHTML = '';
-  SAMPLE.forEach(function(n){ lineup.appendChild(puppetEl(n.id, false, '')); });
+  for (var i = 0; i < 8; i++) lineup.appendChild(ghostEl());
 }
 function lockText(s){
   var now = Math.floor(Date.now() / 1000);
@@ -390,7 +412,7 @@ function renderCourt(){
   state.owned.forEach(function(id){ lineup.appendChild(puppetEl(id, false, '')); });
   state.staked.forEach(function(s, id){ lineup.appendChild(puppetEl(id, true, lockText(s))); });
 }
-renderSamples();
+renderGhosts();
 
 document.getElementById('seals').addEventListener('click', function(e){
   var s = e.target.closest('.seal'); if (!s) return;
