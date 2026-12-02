@@ -473,29 +473,55 @@ async function rpc(method, params){
 }
 function call(to, data){ return rpc('eth_call', [{ to: to, data: data }, 'latest']); }
 
-async function scanOwned(me){
+function cacheKey(me){ return 'sc_court_' + NFT_CONTRACT.toLowerCase() + '_' + me.toLowerCase(); }
+function readCache(me){
+  try {
+    var raw = localStorage.getItem(cacheKey(me));
+    if (!raw) return null;
+    var arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr.filter(function(x){ return Number.isInteger(x); }) : null;
+  } catch(e){ return null; }
+}
+function writeCache(me, ids){
+  try { localStorage.setItem(cacheKey(me), JSON.stringify(ids)); } catch(e){ /* private mode */ }
+}
+
+async function scanOwned(me, onProgress){
   var bal = Number(BigInt(await call(NFT_CONTRACT, SEL.balanceOf + encA(me))));
   if (!bal) return [];
   var latest = parseInt(await rpc('eth_blockNumber', []), 16);
   var upad = '0x' + encA(me);
-  var found = new Set();
+  var jobs = [];
   for (var from = SCAN_FROM; from <= latest; from += SCAN_CHUNK){
-    var to = Math.min(from + SCAN_CHUNK - 1, latest);
-    var logs = await rpc('eth_getLogs', [{ address: NFT_CONTRACT,
-      fromBlock: '0x' + from.toString(16), toBlock: '0x' + to.toString(16),
-      topics: [TRANSFER_TOPIC, null, upad] }]);
-    (logs || []).forEach(function(l){ found.add(parseInt(l.topics[3], 16)); });
-    await sleep(250);
+    (function(f){
+      var to = Math.min(f + SCAN_CHUNK - 1, latest);
+      jobs.push(rpc('eth_getLogs', [{ address: NFT_CONTRACT,
+        fromBlock: '0x' + f.toString(16), toBlock: '0x' + to.toString(16),
+        topics: [TRANSFER_TOPIC, null, upad] }]).catch(function(){ return []; }));
+    })(from);
   }
+  var chunks = await Promise.all(jobs);
+  var found = new Set();
+  chunks.forEach(function(logs){
+    (logs || []).forEach(function(l){ found.add(parseInt(l.topics[3], 16)); });
+  });
   var owned = [];
   var cand = Array.from(found).filter(function(id){ return !state.staked.has(id); });
   cand.sort(function(a, b){ return a - b; });
-  for (var i = 0; i < cand.length; i++){
-    var o = await call(NFT_CONTRACT, SEL.ownerOf + encU(cand[i]));
-    if (o && o.slice(-40).toLowerCase() === me.toLowerCase().slice(2)) owned.push(cand[i]);
+  var BATCH = 10, checked = 0;
+  for (var i = 0; i < cand.length; i += BATCH){
+    var slice = cand.slice(i, i + BATCH);
+    var owners = await Promise.all(slice.map(function(id){
+      return call(NFT_CONTRACT, SEL.ownerOf + encU(id)).catch(function(){ return null; });
+    }));
+    owners.forEach(function(o, k){
+      if (o && o.slice(-40).toLowerCase() === me.toLowerCase().slice(2)) owned.push(slice[k]);
+    });
+    checked += slice.length;
+    if (onProgress) onProgress(Math.min(checked, cand.length), cand.length);
     if (owned.length >= bal) break;
-    await sleep(150);
   }
+  owned.sort(function(a, b){ return a - b; });
   return owned;
 }
 
@@ -524,15 +550,32 @@ async function loadCourt(){
       state.staked.set(ids[j], { tier: Number(wordBig(st, 1)), lockEnd: Number(wordBig(st, 3)), pending: BigInt(pr) });
       await sleep(150);
     }
-    state.owned = await scanOwned(me);
-    state.selected.clear();
+    var cached = readCache(me);
+    var shownFromCache = false;
+    if (cached){
+      state.owned = cached.filter(function(id){ return !state.staked.has(id); });
+      state.loaded = true; shownFromCache = true;
+      renderCourt(); updateEarned(); sync();
+    }
+    var fresh = await scanOwned(me, function(done, total){
+      note('Calling your court in… ' + done + '/' + total);
+    });
+    writeCache(me, fresh);
+    state.owned = fresh;
+    state.selected.forEach(function(id){
+      if (fresh.indexOf(id) === -1 && !state.staked.has(id)) state.selected.delete(id);
+    });
     state.loaded = true;
     renderCourt(); updateEarned(); sync();
     note(state.owned.length + state.staked.size === 0
       ? 'No puppets answer to this wallet yet.'
       : state.days + ' days — ' + fmtDALANG(state.rates[state.tier]) + ' DALANG a day, each puppet.');
   } catch(e){
-    note('The court could not be read. Reconnect to try again.');
+    if (shownFromCache){
+      note(state.days + ' days — ' + fmtDALANG(state.rates[state.tier]) + ' DALANG a day, each puppet.');
+    } else {
+      note('The court could not be read. Reconnect to try again.');
+    }
   }
 }
 
