@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shadow Court — Staking</title>
 <meta name="description" content="Shadow Court staking. Lock your puppets in the court and earn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
 <style>
   :root{
     --gold:#c9a227; --gold-hi:#f0d47a; --gold-dim:rgba(201,162,39,.45);
@@ -252,11 +255,217 @@
     .brand .court{ font-size:12px }
   }
 </style>
+<style>
+  /* ================= THEATRE DRESSING — hand-drawn wayang stage =================
+     Visual layer only: no ids, classes or behaviours above are renamed. */
+
+  /* ---- poster typography ---- */
+  .brand .court, .inscription h1, .lbl, .btn, .seal-btn, .court-stat,
+  .grouplbl, .ca-label, .ca-copy, #toast, .puppet .badge{
+    font-family:'Cinzel', Georgia, 'Times New Roman', serif;
+  }
+  .brand .court{ font-weight:700; }
+  .inscription{ isolation:isolate; }
+  .inscription h1{
+    font-weight:900;
+    background:linear-gradient(180deg, #f7e29c 0%, #e5c558 42%, #c9a227 62%, #8a6a14 100%);
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; color:transparent;
+    text-shadow:none; filter:drop-shadow(0 3px 14px rgba(0,0,0,.65));
+  }
+  .inscription h1::after{
+    content:""; display:block; width:min(280px, 70vw); height:14px; margin:16px auto 0;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='14' viewBox='0 0 260 14'%3E%3Cg fill='none' stroke='%23c9a227' stroke-width='1.4'%3E%3Cpath d='M4 7 H102 M158 7 H256'/%3E%3Cpath d='M102 7 C114 0 122 14 130 7 C138 14 146 0 158 7'/%3E%3Crect x='124.5' y='1.5' width='11' height='11' transform='rotate(45 130 7)' fill='%23c9a227' stroke='none'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .inscription p{
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-size:clamp(15px, 1.7vw, 20px); letter-spacing:.06em;
+  }
+  /* gunungan (kayon) carved behind the title */
+  .inscription .kay{
+    position:absolute; left:50%; top:-46px; transform:translateX(-50%);
+    width:min(320px, 74vw); z-index:-1; opacity:.5; pointer-events:none;
+  }
+
+  /* ---- stage light beams, swaying slow over the kelir ---- */
+  .beam{
+    position:fixed; top:-12vh; left:50%; width:76vmin; height:135vh; z-index:1;
+    pointer-events:none; transform-origin:50% 0;
+    background:linear-gradient(180deg, rgba(255,216,124,.15), rgba(255,216,124,.05) 55%, rgba(255,216,124,0) 86%);
+    clip-path:polygon(43% 0, 57% 0, 94% 100%, 6% 100%);
+    filter:blur(7px);
+    animation:beamSway 13s ease-in-out infinite alternate;
+  }
+  .beam.b2{ animation-duration:19s; animation-delay:-7s; opacity:.55; }
+  @keyframes beamSway{
+    from{ transform:translateX(-64%) rotate(-5deg); }
+    to  { transform:translateX(-36%) rotate(5deg); }
+  }
+
+  /* ---- the stage boards: kawung carving, carved corners, wooden floor ---- */
+  .stage{
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.5' stroke-width='2'%3E%3Cpath d='M4 80 C4 40 14 22 34 12 C48 5 62 6 70 12 C60 14 52 20 50 30 C48 40 54 48 62 48 C68 48 71 43 69 38 C67 34 62 33 59 36'/%3E%3Cpath d='M4 80 C20 78 34 70 42 58' stroke-width='1.4'/%3E%3Ccircle cx='20' cy='62' r='2.4' fill='%23c9a227' stroke='none'/%3E%3C/g%3E%3C/svg%3E") left 6px top 6px / 54px 54px no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.5' stroke-width='2'%3E%3Cpath d='M80 80 C80 40 70 22 50 12 C36 5 22 6 14 12 C24 14 32 20 34 30 C36 40 30 48 22 48 C16 48 13 43 15 38 C17 34 22 33 25 36'/%3E%3Cpath d='M80 80 C64 78 50 70 42 58' stroke-width='1.4'/%3E%3Ccircle cx='64' cy='62' r='2.4' fill='%23c9a227' stroke='none'/%3E%3C/g%3E%3C/svg%3E") right 6px top 6px / 54px 54px no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.07' stroke-width='1.3'%3E%3Cellipse cx='38' cy='19' rx='12.5' ry='17.5'/%3E%3Cellipse cx='38' cy='57' rx='13.5' ry='16.5'/%3E%3Cellipse cx='19' cy='38' rx='17' ry='12.5'/%3E%3Cellipse cx='57' cy='38' rx='16' ry='13.5'/%3E%3Ccircle cx='38' cy='38' r='3.2'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 92px 92px repeat,
+      linear-gradient(180deg, rgba(20,5,9,.88), rgba(9,2,5,.95));
+    border-bottom:3px solid rgba(201,162,39,.35);
+  }
+  /* carved wood-and-gold controls */
+  .btn-gold{
+    background:linear-gradient(180deg, #eccd63, #b98f22 55%, #8a6a14);
+    box-shadow: inset 0 1px 0 rgba(255,242,196,.75), inset 0 -2px 0 rgba(62,42,0,.5), 0 8px 22px rgba(0,0,0,.5);
+    text-shadow:0 1px 0 rgba(255,242,196,.35);
+  }
+  .btn-ghost{
+    background:linear-gradient(180deg, rgba(74,32,12,.4), rgba(22,6,5,.55));
+    box-shadow: inset 0 1px 0 rgba(240,212,122,.12);
+  }
+  .seal{
+    background:radial-gradient(ellipse at 50% 38%, rgba(122,72,26,.38), rgba(24,8,4,.68));
+    box-shadow: inset 0 1px 0 rgba(240,212,122,.15), inset 0 -3px 8px rgba(0,0,0,.5);
+  }
+  .seal.on{
+    background:radial-gradient(ellipse at 50% 38%, rgba(176,120,36,.5), rgba(40,14,4,.7));
+  }
+  .seal-btn{
+    background:linear-gradient(180deg, rgba(46,10,8,.85), rgba(12,3,5,.9));
+    box-shadow: inset 0 1px 0 rgba(240,212,122,.18);
+  }
+  /* puppet screen: gold arch ring on every slot */
+  .puppet .artwrap .slot, .ghost .slot{
+    box-shadow: inset 0 0 0 1px rgba(201,162,39,.25), inset 0 0 28px rgba(0,0,0,.6);
+  }
+  .lineup{
+    background:linear-gradient(180deg, rgba(0,0,0,.3), rgba(0,0,0,0) 78%);
+    border-radius:14px;
+  }
+  .ca-row{ background:rgba(0,0,0,.35); }
+
+  /* ================= THE CURTAIN ================= */
+  #curtain{ position:fixed; inset:0; z-index:80; overflow:hidden; cursor:pointer; }
+  #curtain.done{ display:none; }
+  .curtain-side{
+    position:absolute; top:0; bottom:0; width:55%;
+    transition:transform 1.9s cubic-bezier(.72,-.08,.24,1.04);
+    box-shadow:0 0 60px rgba(0,0,0,.6);
+  }
+  .curtain-side.left{ left:0; transform-origin:left center;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.42), rgba(0,0,0,0) 20%, rgba(0,0,0,.3) 42%, rgba(255,168,148,.07) 54%, rgba(0,0,0,.32) 70%, rgba(0,0,0,0) 86%, rgba(0,0,0,.45)),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.3) 0 7px, rgba(255,140,128,.05) 7px 15px, rgba(0,0,0,0) 15px 36px, rgba(43,2,8,.5) 36px 48px),
+      linear-gradient(180deg, #8d1526 0%, #680a1b 46%, #480610 100%);
+  }
+  .curtain-side.right{ right:0; transform-origin:right center;
+    background:
+      linear-gradient(270deg, rgba(0,0,0,.42), rgba(0,0,0,0) 20%, rgba(0,0,0,.3) 42%, rgba(255,168,148,.07) 54%, rgba(0,0,0,.32) 70%, rgba(0,0,0,0) 86%, rgba(0,0,0,.45)),
+      repeating-linear-gradient(270deg, rgba(0,0,0,.3) 0 7px, rgba(255,140,128,.05) 7px 15px, rgba(0,0,0,0) 15px 36px, rgba(43,2,8,.5) 36px 48px),
+      linear-gradient(180deg, #8d1526 0%, #680a1b 46%, #480610 100%);
+  }
+  /* gold braid cord down the inner edge of each half */
+  .curtain-side::before{
+    content:""; position:absolute; top:0; bottom:0; width:11px;
+    background:repeating-linear-gradient(45deg, #dcb13e 0 6px, #77600f 6px 12px);
+    box-shadow:0 0 12px rgba(0,0,0,.55);
+  }
+  .curtain-side.left::before{ right:22px; }
+  .curtain-side.right::before{ left:22px; }
+  /* gold fringe along the bottom of each half */
+  .curtain-side .fringe{
+    position:absolute; left:0; right:0; bottom:0; height:30px;
+    border-top:7px solid #a37f16;
+    background:repeating-linear-gradient(90deg, rgba(232,197,88,.95) 0 3px, rgba(232,197,88,0) 3px 13px);
+    filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));
+  }
+  /* pelmet / valance across the top, scalloped hem */
+  .curtain-top{
+    position:absolute; top:0; left:0; right:0; height:13vh; min-height:88px; z-index:2;
+    transition:transform 1.5s cubic-bezier(.7,0,.3,1) .1s;
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,.3) 0 7px, rgba(255,140,128,.05) 7px 15px, rgba(0,0,0,0) 15px 36px, rgba(43,2,8,.5) 36px 48px),
+      linear-gradient(180deg, #7d1220, #5d0a16 70%, #4a060f);
+    box-shadow:0 10px 34px rgba(0,0,0,.55);
+  }
+  .curtain-top::before{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:4px;
+    background:linear-gradient(90deg, #77600f, #e5c558, #77600f);
+  }
+  .curtain-top::after{
+    content:""; position:absolute; left:0; right:0; bottom:-15px; height:16px;
+    background:radial-gradient(circle at 50% 0, #4a060f 9px, rgba(0,0,0,0) 10.5px);
+    background-size:26px 16px; background-repeat:repeat-x;
+  }
+  /* gunungan medallion hanging at the seam */
+  .curtain-medal{
+    position:absolute; left:50%; top:45%; z-index:3; width:min(180px, 44vw);
+    transform:translate(-50%,-50%);
+    transition:opacity .45s ease, transform .45s ease;
+    filter:drop-shadow(0 6px 22px rgba(0,0,0,.7));
+    animation:medalGlow 3.2s ease-in-out infinite alternate;
+  }
+  @keyframes medalGlow{
+    from{ filter:drop-shadow(0 6px 18px rgba(0,0,0,.7)); }
+    to  { filter:drop-shadow(0 6px 30px rgba(201,162,39,.35)); }
+  }
+  #curtain.open .curtain-side.left{ transform:translateX(-96%) rotate(-1.1deg); }
+  #curtain.open .curtain-side.right{ transform:translateX(96%) rotate(1.1deg); }
+  #curtain.open .curtain-top{ transform:translateY(-104%); }
+  #curtain.open .curtain-medal{ opacity:0; transform:translate(-50%,-50%) scale(.82); }
+  #curtain.skip .curtain-side{ transition-duration:.5s; }
+  #curtain.skip .curtain-top{ transition-duration:.45s; }
+
+  @media (prefers-reduced-motion: reduce){
+    .beam{ animation:none; }
+    .curtain-side{ transition-duration:.45s; }
+    .curtain-medal{ animation:none; }
+  }
+</style>
 </head>
 <body>
 
 <canvas id="kelir"></canvas>
 <div class="vignette"></div>
+<div class="beam"></div>
+<div class="beam b2"></div>
+
+<div id="curtain" aria-hidden="true">
+  <div class="curtain-side left"><div class="fringe"></div></div>
+  <div class="curtain-side right"><div class="fringe"></div></div>
+  <div class="curtain-top"></div>
+  <div class="curtain-medal">
+    <svg viewBox="0 0 300 380" aria-hidden="true">
+      <path d="M150 8 C162 44 178 66 198 92 C226 128 246 168 254 214 C261 254 258 306 244 344 C238 360 230 368 222 370 L78 370 C70 368 62 360 56 344 C42 306 39 254 46 214 C54 168 74 128 102 92 C122 66 138 44 150 8 Z" fill="rgba(10,2,4,.88)" stroke="#c9a227" stroke-width="3"/>
+      <g fill="none" stroke="#c9a227" stroke-width="1.6" opacity=".85">
+        <path d="M150 58 C158 84 170 100 184 118 C204 144 218 172 224 206 C229 236 226 278 216 306"/>
+        <path d="M150 58 C141 85 129 101 116 119 C96 145 82 173 76 207 C71 237 74 278 84 306"/>
+        <circle cx="150" cy="200" r="27"/>
+        <path d="M150 332 L150 152 M150 212 C132 198 120 186 114 168 M150 212 C168 198 180 186 186 168 M150 252 C136 242 128 232 124 218 M150 252 C164 242 172 232 176 218"/>
+        <path d="M96 344 H204 M110 357 H190"/>
+      </g>
+    </svg>
+  </div>
+</div>
+<script>
+/* Curtain only — self-contained, touches nothing but #curtain.
+   Plays once per session; a tap anywhere skips straight to open. */
+(function(){
+  var c = document.getElementById('curtain');
+  if (!c) return;
+  var seen = false;
+  try { seen = !!sessionStorage.getItem('sc_curtain'); } catch(e){}
+  if (seen){ c.classList.add('done'); return; }
+  try { sessionStorage.setItem('sc_curtain', '1'); } catch(e){}
+  var opened = false;
+  function open(skip){
+    if (opened) return; opened = true;
+    if (skip) c.classList.add('skip');
+    c.classList.add('open');
+    setTimeout(function(){ c.classList.add('done'); }, skip ? 650 : 2350);
+  }
+  c.addEventListener('click', function(){ open(true); });
+  setTimeout(function(){ open(false); }, 650);
+})();
+</script>
 
 <header>
   <div class="brand">
@@ -268,6 +477,18 @@
 </header>
 
 <div class="inscription">
+  <div class="kay" aria-hidden="true">
+    <svg viewBox="0 0 300 380">
+      <path d="M150 8 C162 44 178 66 198 92 C226 128 246 168 254 214 C261 254 258 306 244 344 C238 360 230 368 222 370 L78 370 C70 368 62 360 56 344 C42 306 39 254 46 214 C54 168 74 128 102 92 C122 66 138 44 150 8 Z" fill="rgba(8,1,3,.55)" stroke="#c9a227" stroke-width="2.5"/>
+      <g fill="none" stroke="#c9a227" stroke-width="1.4" opacity=".8">
+        <path d="M150 58 C158 84 170 100 184 118 C204 144 218 172 224 206 C229 236 226 278 216 306"/>
+        <path d="M150 58 C141 85 129 101 116 119 C96 145 82 173 76 207 C71 237 74 278 84 306"/>
+        <circle cx="150" cy="200" r="27"/>
+        <path d="M150 332 L150 152 M150 212 C132 198 120 186 114 168 M150 212 C168 198 180 186 186 168 M150 252 C136 242 128 232 124 218 M150 252 C164 242 172 232 176 218"/>
+        <path d="M96 344 H204 M110 357 H190"/>
+      </g>
+    </svg>
+  </div>
   <h1>The Staking Court</h1>
   <p>Seat your puppets in the court. While they sit, they earn.</p>
   <div class="court-stat">The Court Holds — <b id="courtCount">… seated</b></div>
@@ -291,7 +512,7 @@
     <div class="ca-row">
       <span class="ca-label">$DALANG</span>
       <span class="ca-addr">0xb44f…ddd6</span>
-      <button type="button" class="ca-copy" id="btnCopyCA">Copy CA</button>
+      <button type="button" class="ca-copy" id="btnCopyCA">Buy now</button>
     </div>
   </section>
 
@@ -802,7 +1023,7 @@ document.getElementById('btnCopyCA').onclick = async function(){
     ta.remove();
   }
   btn.textContent = 'Copied';
-  setTimeout(function(){ btn.textContent = 'Copy CA'; }, 1600);
+  setTimeout(function(){ btn.textContent = 'Buy now'; }, 1600);
 };
 
 /* ================= transactions (via the connected wallet) ================= */
