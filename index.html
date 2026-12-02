@@ -3,289 +3,440 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SHADOW COURT</title>
-<meta name="description" content="Shadow Court. A 1,000 piece wayang shadow court on Robinhood Chain.">
-<meta property="og:title" content="SHADOW COURT">
-<meta property="og:description" content="Shadow Court">
-<meta property="og:image" content="assets/kelir.jpg">
+<title>Shadow Court — Staking</title>
+<meta name="description" content="Shadow Court staking. Lock your puppets in the court and earn.">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
   :root{
-    --gold:#d4af37; --gold-hi:#f6e27a; --gold-dim:#c9a86a; --cream:#e8d9b0;
-    --ink:#170202; --red-deep:#2a0505; --red-glow:#7a1010;
+    --gold:#c9a227; --gold-hi:#f0d47a; --gold-dim:rgba(201,162,39,.45);
+    --ink:#0a0305; --red:#2b060a; --red-deep:#17030a;
+    --paper:#e8dcc0;
   }
-  html{ scroll-behavior:smooth; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
   body{
-    background:
-      radial-gradient(120% 60% at 50% -10%, rgba(122,16,16,.38), transparent 60%),
-      radial-gradient(120% 50% at 50% 115%, rgba(122,16,16,.28), transparent 60%),
-      var(--ink);
-    color:var(--cream);
-    font-family:Georgia,'Times New Roman',serif;
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--red-deep);
+    color: var(--paper);
+    overflow-x:hidden;
     min-height:100vh;
   }
-  /* faint diamond lattice over the whole page */
-  body::before{
-    content:""; position:fixed; inset:0; pointer-events:none; opacity:.05;
-    background-image:
-      linear-gradient(45deg, transparent 48%, var(--gold) 49%, var(--gold) 51%, transparent 52%),
-      linear-gradient(-45deg, transparent 48%, var(--gold) 49%, var(--gold) 51%, transparent 52%);
-    background-size:56px 56px;
-  }
-  a{ color:inherit; }
+  #kelir{ position:fixed; inset:0; width:100%; height:100%; display:block; z-index:0; }
+  .vignette{ position:fixed; inset:0; z-index:1; pointer-events:none;
+    background: radial-gradient(ellipse at 50% 38%, transparent 42%, rgba(5,0,2,.55) 100%); }
 
-  /* ---------- header strip ---------- */
+  /* ---------- top inscription bar ---------- */
   header{
     position:relative; z-index:3;
-    display:flex; justify-content:flex-end; align-items:center;
-    padding:20px 34px 0;
+    display:flex; align-items:flex-start; justify-content:space-between;
+    padding:26px 34px 0;
   }
-  .handle{
-    color:var(--gold); text-decoration:none; font-size:15px; letter-spacing:.14em;
-    border-bottom:1px solid rgba(212,175,55,.55); padding-bottom:3px;
+  .brand{ line-height:1; user-select:none; }
+  .brand .court{
+    font-size:15px; letter-spacing:.55em; color:var(--gold-hi);
+    text-transform:uppercase; text-shadow:0 0 18px rgba(201,162,39,.35);
   }
-  .handle:hover{ color:var(--gold-hi); }
+  .brand .sub{
+    margin-top:7px; font-size:10px; letter-spacing:.42em; color:rgba(232,220,192,.55);
+    text-transform:uppercase;
+  }
+  .brand .rule{ margin-top:10px; width:118px; height:1px;
+    background:linear-gradient(90deg, var(--gold), transparent); }
 
-  /* ---------- hero : the screen ---------- */
-  .screen-wrap{ position:relative; z-index:1; padding:26px 22px 0; }
-  .screen{
-    position:relative; max-width:1180px; margin:0 auto;
-    border:1px solid rgba(212,175,55,.5);
-    outline:1px solid rgba(212,175,55,.18); outline-offset:7px;
-    box-shadow:0 0 90px rgba(122,16,16,.55), inset 0 0 120px rgba(0,0,0,.75);
-    overflow:hidden; background:#000;
+  .seal-btn{
+    font-family:inherit; cursor:pointer;
+    background:rgba(10,3,5,.72); color:var(--gold-hi);
+    border:1px solid var(--gold-dim); border-radius:999px;
+    padding:11px 22px; font-size:12px; letter-spacing:.28em; text-transform:uppercase;
+    backdrop-filter: blur(6px);
+    transition: all .25s ease;
   }
-  .screen img.kelir{
-    display:block; width:100%; height:min(72vh,640px); object-fit:cover; object-position:center 38%;
-    animation:breathe 7s ease-in-out infinite;
+  .seal-btn:hover{ border-color:var(--gold); box-shadow:0 0 22px rgba(201,162,39,.25); color:#ffe9a8; }
+  .seal-btn.connected{ color:#ffe9a8; border-color:var(--gold); }
+
+  /* ---------- centre inscription ---------- */
+  .inscription{
+    position:relative; z-index:2; text-align:center;
+    margin-top:4.5vh; pointer-events:none; user-select:none;
   }
-  @keyframes breathe{
-    0%,100%{ filter:brightness(.92) saturate(1); }
-    50%{ filter:brightness(1.06) saturate(1.12); }
+  .inscription h1{
+    font-weight:normal; font-size:clamp(26px, 4.2vw, 46px);
+    letter-spacing:.38em; text-indent:.38em; color:var(--gold-hi);
+    text-transform:uppercase; text-shadow:0 2px 30px rgba(0,0,0,.8), 0 0 42px rgba(201,162,39,.22);
   }
-  .screen::after{
-    content:""; position:absolute; inset:0;
-    background:radial-gradient(90% 90% at 50% 45%, transparent 40%, rgba(10,0,0,.72) 100%);
-  }
-  .corner{ position:absolute; width:54px; height:54px; z-index:2; opacity:.9; }
-  .corner svg{ width:100%; height:100%; fill:none; stroke:var(--gold); stroke-width:1.4; }
-  .c-tl{ top:12px; left:12px; } .c-tr{ top:12px; right:12px; transform:scaleX(-1); }
-  .c-bl{ bottom:12px; left:12px; transform:scaleY(-1); } .c-br{ bottom:12px; right:12px; transform:scale(-1); }
-  .hero-text{
-    position:absolute; inset:0; z-index:3;
-    display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
-    padding:0 20px 44px; text-align:center;
-  }
-  .gunungan{ width:34px; height:44px; margin-bottom:14px; filter:drop-shadow(0 0 9px rgba(255,150,60,.85)); }
-  h1{
-    font-size:clamp(44px, 8.5vw, 96px); font-weight:400; letter-spacing:.14em; line-height:1.04;
-    color:var(--gold-hi);
-    text-shadow:0 0 26px rgba(255,120,40,.55), 0 2px 0 rgba(0,0,0,.6), 0 0 3px rgba(0,0,0,.9);
-  }
-  .hero-sub{
-    margin-top:14px; font-style:italic; font-size:clamp(14px,2vw,18px); letter-spacing:.06em;
-    color:var(--cream); text-shadow:0 1px 8px #000, 0 0 3px #000;
+  .inscription p{
+    margin-top:10px; font-style:italic; font-size:clamp(12px,1.4vw,15px);
+    color:rgba(232,220,192,.66); letter-spacing:.12em;
   }
 
-  /* ---------- divider ---------- */
-  .divider{ display:flex; align-items:center; gap:14px; max-width:760px; margin:52px auto 0; padding:0 24px; }
-  .divider .line{ flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent); }
-  .divider .dia{ width:9px; height:9px; background:var(--gold); transform:rotate(45deg); box-shadow:0 0 10px rgba(255,150,60,.8); }
+  /* ---------- the stage (staking altar) ---------- */
+  .stage{
+    position:relative; z-index:3;
+    margin: 5.5vh auto 0; width:min(1240px, calc(100% - 36px));
+    background: linear-gradient(180deg, rgba(16,4,7,.82), rgba(8,2,4,.9));
+    border:1px solid rgba(201,162,39,.28);
+    border-radius:20px 20px 0 0; border-bottom:none;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 -18px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(240,212,122,.14);
+    padding: 22px 26px 30px;
+    display:grid; grid-template-columns: minmax(0,1fr) 300px; gap:30px;
+  }
+  .stage > section, .stage > aside{ min-width:0; }
+  .stage::before{
+    content:""; position:absolute; top:-13px; left:50%; transform:translateX(-50%);
+    width:26px; height:26px; rotate:45deg;
+    background:#12040a; border:1px solid var(--gold-dim);
+    box-shadow:0 0 14px rgba(201,162,39,.25);
+  }
+  .lbl{
+    font-size:10px; letter-spacing:.4em; text-transform:uppercase;
+    color:rgba(232,220,192,.55); margin-bottom:12px;
+  }
+  .lbl b{ color:var(--gold-hi); font-weight:normal; }
 
-  /* ---------- three gates (buttons) ---------- */
-  .gates{
-    position:relative; z-index:1;
-    max-width:1060px; margin:40px auto 0; padding:0 22px;
-    display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+  /* puppet lineup on the stem */
+  .lineup{
+    display:flex; gap:12px; overflow-x:auto; padding:6px 2px 12px;
+    scrollbar-width:thin; scrollbar-color:var(--gold-dim) transparent;
   }
-  .gate{
-    display:flex; flex-direction:column; align-items:center; gap:7px;
-    text-decoration:none; text-align:center;
-    padding:26px 14px 22px;
-    background:linear-gradient(180deg, #3a0707, #200303 70%);
-    border:1px solid rgba(212,175,55,.65);
-    box-shadow:inset 0 0 0 4px #170202, inset 0 0 0 5px rgba(212,175,55,.35), 0 10px 30px rgba(0,0,0,.5);
-    transition:transform .15s ease, box-shadow .15s ease;
+  .lineup::-webkit-scrollbar{ height:4px } .lineup::-webkit-scrollbar-thumb{ background:var(--gold-dim) }
+  .puppet{
+    flex:0 0 auto; width:104px; cursor:pointer; text-align:center;
+    transition: transform .25s ease;
   }
-  .gate:hover{ transform:translateY(-3px); box-shadow:inset 0 0 0 4px #170202, inset 0 0 0 5px rgba(246,226,122,.7), 0 16px 36px rgba(0,0,0,.6), 0 0 26px rgba(122,16,16,.6); }
-  .gate .g-dia{ width:8px; height:8px; background:var(--gold); transform:rotate(45deg); }
-  .gate .g-title{ font-size:21px; letter-spacing:.22em; color:var(--gold-hi); }
-  .gate .g-sub{ font-size:12.5px; font-style:italic; letter-spacing:.05em; color:rgba(232,217,176,.75); }
+  .puppet img{
+    width:104px; height:138px; object-fit:cover; display:block;
+    border-radius:52px 52px 8px 8px;
+    border:1px solid rgba(201,162,39,.25);
+    filter:saturate(.92) brightness(.94);
+    transition: all .25s ease;
+  }
+  .puppet .no{ margin-top:7px; font-size:10px; letter-spacing:.24em; color:rgba(232,220,192,.55); }
+  .puppet:hover{ transform:translateY(-5px) }
+  .puppet:hover img{ border-color:var(--gold) }
+  .puppet.sel{ transform:translateY(-8px) }
+  .puppet.sel img{
+    border-color:var(--gold-hi);
+    box-shadow:0 0 0 1px var(--gold-hi), 0 10px 28px rgba(201,162,39,.28);
+    filter:none;
+  }
+  .puppet.sel .no{ color:var(--gold-hi) }
+  .lineup-note{ font-size:11px; font-style:italic; color:rgba(232,220,192,.45); margin-top:2px; }
 
-  /* ---------- story panels ---------- */
-  .story{
-    position:relative; z-index:1;
-    max-width:1060px; margin:56px auto 0; padding:0 22px;
-    display:grid; grid-template-columns:1fr 1fr; gap:20px;
+  .actions{ display:flex; gap:12px; margin-top:16px; flex-wrap:wrap; }
+  .btn{
+    font-family:inherit; cursor:pointer; flex:1; min-width:130px;
+    padding:14px 10px; font-size:12px; letter-spacing:.3em; text-transform:uppercase;
+    border-radius:10px; transition:all .25s ease;
   }
-  .panel{
-    position:relative;
-    background:linear-gradient(180deg, rgba(58,7,7,.85), rgba(23,2,2,.92));
-    border:1px solid rgba(212,175,55,.45);
-    padding:32px 30px 28px;
+  .btn-gold{
+    background:linear-gradient(180deg, #e5c558, #a37f16); color:#1c0d02; border:1px solid #f0d47a;
+    box-shadow:0 6px 24px rgba(201,162,39,.25);
   }
-  .panel::before,.panel::after{
-    content:""; position:absolute; width:7px; height:7px; background:var(--gold); transform:rotate(45deg);
+  .btn-gold:hover{ filter:brightness(1.1) }
+  .btn-ghost{
+    background:rgba(201,162,39,.06); color:var(--gold-hi); border:1px solid var(--gold-dim);
   }
-  .panel::before{ top:10px; left:10px; } .panel::after{ bottom:10px; right:10px; }
-  .panel h2{
-    font-size:16px; font-weight:400; letter-spacing:.3em; color:var(--gold);
-    display:flex; align-items:center; gap:12px; margin-bottom:16px;
-  }
-  .panel h2::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg, rgba(212,175,55,.7), transparent); }
-  .panel p{ font-size:15.5px; line-height:1.75; color:rgba(232,217,176,.92); }
-  .panel p + p{ margin-top:12px; }
+  .btn-ghost:hover{ border-color:var(--gold) }
+  .btn[disabled]{ opacity:.38; cursor:not-allowed; filter:grayscale(.4) }
+  .btn[disabled]:hover{ filter:grayscale(.4) }
 
-  /* ---------- ledger / facts ---------- */
-  .ledger{
-    position:relative; z-index:1;
-    max-width:1060px; margin:20px auto 0; padding:0 22px;
+  /* altar column */
+  .altar{ border-left:1px solid rgba(201,162,39,.18); padding-left:28px; }
+  .seals{ display:flex; gap:10px; }
+  .seal{
+    flex:1; cursor:pointer; text-align:center; padding:12px 2px 10px;
+    border:1px solid rgba(201,162,39,.3); border-radius:50% / 46%;
+    color:rgba(232,220,192,.75); transition:all .25s ease; user-select:none;
+    background:radial-gradient(ellipse at 50% 40%, rgba(201,162,39,.1), rgba(0,0,0,.25));
   }
-  .ledger-in{
-    border:1px solid rgba(212,175,55,.55);
-    background:linear-gradient(180deg, rgba(58,7,7,.85), rgba(23,2,2,.94));
-    box-shadow:inset 0 0 0 4px #170202, inset 0 0 0 5px rgba(212,175,55,.25);
-    padding:30px 30px 26px;
-    display:grid; grid-template-columns:1fr 1fr 1.6fr; gap:26px; align-items:start;
+  .seal .d{ font-size:19px; color:var(--paper) }
+  .seal .w{ font-size:9px; letter-spacing:.3em; text-transform:uppercase; color:rgba(232,220,192,.5); margin-top:2px }
+  .seal:hover{ border-color:var(--gold) }
+  .seal.on{ border-color:var(--gold-hi); color:var(--gold-hi);
+    box-shadow:0 0 18px rgba(201,162,39,.3), inset 0 0 14px rgba(201,162,39,.15); }
+  .seal.on .d{ color:var(--gold-hi) }
+  .earned{ margin-top:24px; }
+  .earned .amt{
+    font-size:40px; color:var(--gold-hi); line-height:1;
+    text-shadow:0 0 26px rgba(201,162,39,.3);
   }
-  .fact .f-label{ font-size:11.5px; letter-spacing:.32em; color:var(--gold-dim); margin-bottom:9px; }
-  .fact .f-value{ font-size:27px; letter-spacing:.06em; color:var(--gold-hi); }
-  .fact .f-value small{ font-size:14px; color:var(--cream); letter-spacing:.1em; }
-  .contract-box{ display:flex; align-items:stretch; gap:10px; margin-top:2px; }
-  .contract-addr{
-    flex:1; min-width:0;
-    font-family:'Courier New',monospace; font-size:13.5px; letter-spacing:.02em;
-    color:var(--cream); background:rgba(0,0,0,.55);
-    border:1px solid rgba(212,175,55,.4); padding:11px 12px;
-    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-  }
-  .copy-btn{
-    font-family:Georgia,serif; cursor:pointer;
-    background:linear-gradient(180deg,#8a6a1c,#5f470e); color:#ffe9a8;
-    border:1px solid rgba(246,226,122,.7); letter-spacing:.18em; font-size:12px;
-    padding:0 18px;
-  }
-  .copy-btn:hover{ filter:brightness(1.15); }
-  .copy-btn.copied{ background:linear-gradient(180deg,#3f6216,#2a430d); color:#c9f29b; }
+  .earned .unit{ font-size:11px; letter-spacing:.34em; text-transform:uppercase; color:rgba(232,220,192,.55); margin-top:6px; }
+  .altar .btn{ width:100%; margin-top:18px; flex:none; }
 
   footer{
-    position:relative; z-index:1; text-align:center;
-    padding:54px 20px 40px; font-size:12px; letter-spacing:.3em; color:rgba(201,168,106,.75);
+    position:relative; z-index:3; text-align:center;
+    padding:16px 10px 22px;
+    font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:rgba(232,220,192,.35);
   }
-  footer .handle{ font-size:12px; letter-spacing:.3em; }
+  #toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px);
+    z-index:9; background:rgba(10,3,5,.92); color:var(--gold-hi);
+    border:1px solid var(--gold-dim); border-radius:999px;
+    padding:10px 22px; font-size:12px; letter-spacing:.14em;
+    opacity:0; pointer-events:none; transition:all .35s ease;
+  }
+  #toast.show{ opacity:1; transform:translate(-50%, 0) }
 
-  @media (max-width:760px){
-    header{ padding:16px 18px 0; }
-    .screen img.kelir{ height:52vh; }
-    .hero-text{ padding-bottom:30px; }
-    .gates{ grid-template-columns:1fr; gap:14px; margin-top:30px; }
-    .story{ grid-template-columns:1fr; margin-top:38px; }
-    .ledger-in{ grid-template-columns:1fr; gap:20px; }
-    .contract-addr{ font-size:11.5px; }
+  @media (max-width: 860px){
+    .stage{ grid-template-columns:1fr; gap:22px; }
+    .altar{ border-left:none; padding-left:0; border-top:1px solid rgba(201,162,39,.18); padding-top:20px; }
+    header{ padding:20px 18px 0 }
+    .brand .court{ font-size:12px }
   }
 </style>
 </head>
 <body>
 
+<canvas id="kelir"></canvas>
+<div class="vignette"></div>
+
 <header>
-  <a class="handle" href="https://x.com/Shadowcourt_RH" target="_blank" rel="noopener">@Shadowcourt_RH</a>
+  <div class="brand">
+    <div class="court">Shadow Court</div>
+    <div class="sub">Robinhood Chain</div>
+    <div class="rule"></div>
+  </div>
+  <button class="seal-btn" id="btnConnect">Connect Wallet</button>
 </header>
 
-<!-- HERO : THE SCREEN -->
-<div class="screen-wrap">
-  <div class="screen">
-    <img class="kelir" src="assets/kelir.jpg" alt="A wayang silhouette waiting behind the lit kelir screen">
-    <div class="corner c-tl"><svg viewBox="0 0 54 54"><path d="M2 52 V14 Q2 2 14 2 H52 M10 44 V18 Q10 10 18 10 H44"/></svg></div>
-    <div class="corner c-tr"><svg viewBox="0 0 54 54"><path d="M2 52 V14 Q2 2 14 2 H52 M10 44 V18 Q10 10 18 10 H44"/></svg></div>
-    <div class="corner c-bl"><svg viewBox="0 0 54 54"><path d="M2 52 V14 Q2 2 14 2 H52 M10 44 V18 Q10 10 18 10 H44"/></svg></div>
-    <div class="corner c-br"><svg viewBox="0 0 54 54"><path d="M2 52 V14 Q2 2 14 2 H52 M10 44 V18 Q10 10 18 10 H44"/></svg></div>
-    <div class="hero-text">
-      <svg class="gunungan" viewBox="0 0 34 44"><path d="M17 1 C22 10 29 15 29 25 a12 12 0 1 1 -24 0 C5 15 12 10 17 1 Z" fill="#2a0505" stroke="#f6e27a" stroke-width="1.3"/><path d="M17 9 C20 15 24 18 24 25 a7 7 0 1 1 -14 0 C10 18 14 15 17 9 Z" fill="none" stroke="#d4af37" stroke-width="1"/></svg>
-      <h1>SHADOW COURT</h1>
-      <p class="hero-sub">One thousand courtiers, waiting behind the screen.</p>
-    </div>
-  </div>
+<div class="inscription">
+  <h1>The Staking Court</h1>
+  <p>Seat your puppets in the court. While they sit, they earn.</p>
 </div>
 
-<div class="divider"><span class="line"></span><span class="dia"></span><span class="line"></span></div>
-
-<!-- THREE GATES -->
-<nav class="gates">
-  <a class="gate" href="sc-check/">
-    <span class="g-dia"></span>
-    <span class="g-title">CHECK ADDRESS</span>
-    <span class="g-sub">Is your seat on the list?</span>
-  </a>
-  <a class="gate" href="https://opensea.io/collection/shadowcourt" target="_blank" rel="noopener">
-    <span class="g-dia"></span>
-    <span class="g-title">OPENSEA</span>
-    <span class="g-sub">The collection, on OpenSea</span>
-  </a>
-  <a class="gate" href="https://dotgent.xyz/waitlist/">
-    <span class="g-dia"></span>
-    <span class="g-title">JOIN WAITLIST</span>
-    <span class="g-sub">Request a seat at the court</span>
-  </a>
-</nav>
-
-<!-- STORY -->
-<section class="story">
-  <article class="panel">
-    <h2>BEHIND THE SCREEN</h2>
-    <p>Shadow Court is born from wayang kulit, the shadow puppet theatre of Indonesia, performed for centuries behind a lit cloth screen called the kelir. The audience never sees the puppets themselves, only their shadows, cast large by a single lamp while the puppet master gives every figure its voice.</p>
-    <p>It is one of the oldest storytelling arts in the world, and every performance begins the same way: a screen, a light, and a court of carved figures waiting in the dark for their moment to appear.</p>
-  </article>
-  <article class="panel">
-    <h2>WHY A SHADOW COURT</h2>
-    <p>Because in shadow theatre, nothing is revealed before its time. The figures exist long before the audience sees them, hidden behind the screen, known only by the light that has not reached them yet. A court of 1,000 courtiers sits behind this screen the same way, unseen until the reveal.</p>
-    <p>Black for the shadow. Gold for the carving and the lamp light. Deep red for the kelir at night. When the light finally moves, the court appears.</p>
-  </article>
-</section>
-
-<!-- LEDGER -->
-<section class="ledger">
-  <div class="ledger-in">
-    <div class="fact">
-      <div class="f-label">TOTAL SUPPLY</div>
-      <div class="f-value">1,000 <small>PIECES</small></div>
+<main class="stage">
+  <section>
+    <div class="lbl">Your Court — <b id="selCount">0 seated</b></div>
+    <div class="lineup" id="lineup"></div>
+    <div class="lineup-note" id="lineupNote">Connect your wallet to bring your court in.</div>
+    <div class="actions">
+      <button class="btn btn-gold" id="btnStake" disabled>Stake</button>
+      <button class="btn btn-ghost" id="btnUnstake" disabled>Unstake</button>
     </div>
-    <div class="fact">
-      <div class="f-label">NETWORK</div>
-      <div class="f-value"><small>ROBINHOOD CHAIN</small></div>
-    </div>
-    <div class="fact">
-      <div class="f-label">CONTRACT</div>
-      <div class="contract-box">
-        <span class="contract-addr" id="contractAddr" title="0x33d37f21ba4ea454cac5597086ae6749794d68f8">0x33d37f21ba4ea454cac5597086ae6749794d68f8</span>
-        <button class="copy-btn" id="copyBtn" type="button">COPY</button>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  SHADOW COURT &nbsp;&middot;&nbsp; <a class="handle" href="https://x.com/Shadowcourt_RH" target="_blank" rel="noopener">@Shadowcourt_RH</a>
-</footer>
+  <aside class="altar">
+    <div class="lbl">Lock</div>
+    <div class="seals" id="seals">
+      <div class="seal" data-days="7"><div class="d">7</div><div class="w">Days</div></div>
+      <div class="seal on" data-days="30"><div class="d">30</div><div class="w">Days</div></div>
+      <div class="seal" data-days="90"><div class="d">90</div><div class="w">Days</div></div>
+    </div>
+    <div class="earned">
+      <div class="lbl" style="margin-bottom:6px">Earned</div>
+      <div class="amt" id="earnedAmt">0</div>
+      <div class="unit">Coins</div>
+    </div>
+    <button class="btn btn-gold" id="btnClaim" disabled>Claim</button>
+  </aside>
+</main>
+
+<footer>Shadow Court · Staking Court</footer>
+<div id="toast"></div>
 
 <script>
-  (function(){
-    var btn = document.getElementById('copyBtn');
-    var addr = document.getElementById('contractAddr').textContent.trim();
-    btn.addEventListener('click', function(){
-      function done(){
-        btn.textContent = 'COPIED'; btn.classList.add('copied');
-        setTimeout(function(){ btn.textContent = 'COPY'; btn.classList.remove('copied'); }, 1800);
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(addr).then(done).catch(done);
-      } else {
-        var ta = document.createElement('textarea');
-        ta.value = addr; document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); } catch(e){}
-        document.body.removeChild(ta); done();
-      }
+/* ================= the living screen (canvas) ================= */
+(function(){
+  var cv = document.getElementById('kelir'), ctx = cv.getContext('2d');
+  var W, H, mx = 0, t = 0;
+  function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  size(); addEventListener('resize', size);
+  addEventListener('mousemove', function(e){ mx = (e.clientX / innerWidth - .5); });
+
+  function gunungan(x, base, w, h, fill, edge){
+    ctx.beginPath();
+    ctx.moveTo(x, base);
+    ctx.bezierCurveTo(x + w*.06, base - h*.45, x + w*.22, base - h*.62, x + w*.38, base - h*.78);
+    ctx.bezierCurveTo(x + w*.44, base - h*.88, x + w*.47, base - h*.9,  x + w*.5, base - h);
+    ctx.bezierCurveTo(x + w*.53, base - h*.9,  x + w*.56, base - h*.88, x + w*.62, base - h*.78);
+    ctx.bezierCurveTo(x + w*.78, base - h*.62, x + w*.94, base - h*.45, x + w, base);
+    ctx.closePath();
+    ctx.fillStyle = fill; ctx.fill();
+    if (edge){ ctx.strokeStyle = edge; ctx.lineWidth = 1; ctx.stroke(); }
+    /* carved inner arcs */
+    ctx.beginPath();
+    ctx.moveTo(x + w*.2, base);
+    ctx.bezierCurveTo(x + w*.3, base - h*.4, x + w*.42, base - h*.55, x + w*.5, base - h*.68);
+    ctx.bezierCurveTo(x + w*.58, base - h*.55, x + w*.7, base - h*.4, x + w*.8, base);
+    ctx.strokeStyle = 'rgba(201,162,39,.13)'; ctx.stroke();
+  }
+  function puppetRow(base, s, fill){
+    ctx.fillStyle = fill;
+    for (var x = -20; x < W + 40; x += 46 * s){
+      var bob = Math.sin(t * .7 + x * .05) * 2 * s;
+      ctx.beginPath(); /* head */
+      ctx.arc(x, base - 34 * s + bob, 7 * s, 0, 7); ctx.fill();
+      ctx.beginPath(); /* crown spike */
+      ctx.moveTo(x - 5 * s, base - 39 * s + bob);
+      ctx.lineTo(x + 2 * s, base - 52 * s + bob);
+      ctx.lineTo(x + 6 * s, base - 38 * s + bob);
+      ctx.closePath(); ctx.fill();
+      ctx.beginPath(); /* tapered body */
+      ctx.moveTo(x - 9 * s, base + bob);
+      ctx.lineTo(x - 3 * s, base - 28 * s + bob);
+      ctx.lineTo(x + 3 * s, base - 28 * s + bob);
+      ctx.lineTo(x + 9 * s, base + bob);
+      ctx.closePath(); ctx.fill();
+    }
+  }
+  var embers = [];
+  for (var i = 0; i < 46; i++) embers.push({ x: Math.random(), y: Math.random(), s: Math.random() * 1.8 + .4, v: Math.random() * .00045 + .00018, ph: Math.random() * 7 });
+
+  function frame(){
+    t += .016;
+    var g = ctx.createRadialGradient(W/2, H*.36, 60, W/2, H*.42, H*.95);
+    g.addColorStop(0, '#57101a'); g.addColorStop(.45, '#33060d'); g.addColorStop(1, '#150309');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    /* lamp glow behind the screen */
+    var glow = ctx.createRadialGradient(W/2, H*.34, 10, W/2, H*.34, 300 + Math.sin(t * 1.3) * 22);
+    glow.addColorStop(0, 'rgba(240,190,80,.20)'); glow.addColorStop(1, 'rgba(240,190,80,0)');
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+    var base = H * .99;
+    /* far layer */
+    for (var i = -1; i < 7; i++){
+      var w1 = W * .24, x1 = i * w1 * .92 - ((t * 6 + mx * 12) % (w1 * .92));
+      gunungan(x1, base, w1, H * .52, 'rgba(24,3,8,.75)');
+    }
+    puppetRow(base - H * .115, .8, 'rgba(16,2,6,.8)');
+    /* near layer */
+    for (var j = -1; j < 5; j++){
+      var w2 = W * .4, x2 = j * w2 * .88 - ((t * 13 + mx * 30) % (w2 * .88)) - 60;
+      gunungan(x2, base + 8, w2, H * .34, 'rgba(5,0,2,.92)', 'rgba(201,162,39,.10)');
+    }
+    /* embers */
+    for (var k = 0; k < embers.length; k++){
+      var e = embers[k];
+      e.y -= e.v; if (e.y < -.02){ e.y = 1.02; e.x = Math.random(); }
+      var flick = .45 + .55 * Math.abs(Math.sin(t * 2 + e.ph));
+      ctx.beginPath();
+      ctx.arc(e.x * W + Math.sin(t + e.ph) * 9, e.y * H, e.s, 0, 7);
+      ctx.fillStyle = 'rgba(240,196,90,' + (flick * .75) + ')'; ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ================= court state ================= */
+var NFT_CONTRACT = '0x33d37f21ba4ea454cac5597086ae6749794d68f8';
+var CHAIN_ID = 4663, CHAIN_HEX = '0x1237';
+var SAMPLE = [
+  { id: 7,   img: 'assets/nft/0007.jpg' }, { id: 42,  img: 'assets/nft/0042.jpg' },
+  { id: 117, img: 'assets/nft/0117.jpg' }, { id: 233, img: 'assets/nft/0233.jpg' },
+  { id: 512, img: 'assets/nft/0512.jpg' }, { id: 666, img: 'assets/nft/0666.jpg' },
+  { id: 815, img: 'assets/nft/0815.jpg' }, { id: 994, img: 'assets/nft/0994.jpg' }
+];
+var state = { wallet: null, selected: new Set(), days: 30, staked: new Set() };
+
+var lineup = document.getElementById('lineup');
+SAMPLE.forEach(function(n){
+  var d = document.createElement('div');
+  d.className = 'puppet'; d.dataset.id = n.id;
+  d.innerHTML = '<img src="' + n.img + '" alt="Shadow Court #' + n.id + '"><div class="no">#' + n.id + '</div>';
+  d.onclick = function(){
+    if (state.selected.has(n.id)) state.selected.delete(n.id); else state.selected.add(n.id);
+    d.classList.toggle('sel'); sync();
+  };
+  lineup.appendChild(d);
+});
+document.getElementById('seals').addEventListener('click', function(e){
+  var s = e.target.closest('.seal'); if (!s) return;
+  document.querySelectorAll('.seal').forEach(function(x){ x.classList.remove('on'); });
+  s.classList.add('on'); state.days = +s.dataset.days;
+});
+
+var toastTimer;
+function toast(msg){
+  var el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 3200);
+}
+function sync(){
+  document.getElementById('selCount').textContent = state.selected.size + ' seated';
+  var on = !!state.wallet;
+  document.getElementById('btnStake').disabled   = !(on && state.selected.size);
+  document.getElementById('btnUnstake').disabled = !(on && state.staked.size);
+  document.getElementById('btnClaim').disabled   = !on;
+  document.getElementById('lineupNote').textContent = on
+    ? 'Tap a puppet to seat it in the court.'
+    : 'Connect your wallet to bring your court in.';
+}
+function guard(){
+  if (!state.wallet){ connectWallet(); return false; }
+  toast('The staking altar opens soon.');
+  return false;
+}
+document.getElementById('btnStake').onclick = function(){
+  if (!guard()) return;
+  state.selected.forEach(function(id){ state.staked.add(id); }); sync();
+};
+document.getElementById('btnUnstake').onclick = function(){ if (guard()) sync(); };
+document.getElementById('btnClaim').onclick   = function(){ guard(); };
+
+/* ================= wallet (proven WalletConnect pattern) ================= */
+function loadScript(u){ return new Promise(function(res, rej){ var s = document.createElement('script'); s.src = u; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+async function loadWC(){
+  if (window['@walletconnect/ethereum-provider']) return;
+  var urls = ['https://unpkg.com/@walletconnect/ethereum-provider@2.21.0/dist/index.umd.js',
+              'https://cdn.jsdelivr.net/npm/@walletconnect/ethereum-provider@2.21.0/dist/index.umd.js'];
+  for (var i = 0; i < urls.length; i++){
+    try { await loadScript(urls[i]); if (window['@walletconnect/ethereum-provider']) return; } catch(e){ /* fallback */ }
+  }
+  throw new Error('WalletConnect failed to load');
+}
+var wcProvider = null;
+async function initWC(){ /* provider created once, at page load, kept for the page's lifetime */
+  try {
+    await loadWC();
+    wcProvider = await window['@walletconnect/ethereum-provider'].EthereumProvider.init({
+      projectId: '54c8aa050b7571d06b4adfa8f03b6e39',
+      chains: [4663],
+      rpcMap: { 4663: 'https://rpc.mainnet.chain.robinhood.com' },
+      disableProviderPing: true,
+      showQrModal: true,
+      metadata: { name: 'Shadow Court', description: 'Shadow Court Staking Court', url: location.origin, icons: [] }
     });
-  })();
+  } catch(e){ /* offline preview: page still renders */ }
+}
+initWC();
+
+function normChainId(v){ /* eth_chainId may come back as a number or a hex string */
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') return v.startsWith('0x') ? parseInt(v, 16) : parseInt(v, 10);
+  return NaN;
+}
+async function connectWallet(){
+  var btn = document.getElementById('btnConnect');
+  try {
+    btn.textContent = 'Connecting…';
+    var eip1193 = window.ethereum || null;
+    if (!eip1193){
+      if (!wcProvider) await initWC();
+      if (!wcProvider) throw new Error('wallet unavailable');
+      await wcProvider.connect();
+      eip1193 = wcProvider;
+    }
+    var accounts = await eip1193.request({ method: 'eth_requestAccounts' });
+    var chain = normChainId(await eip1193.request({ method: 'eth_chainId' }));
+    if (chain !== CHAIN_ID){
+      await eip1193.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: CHAIN_HEX }] });
+      chain = normChainId(await eip1193.request({ method: 'eth_chainId' }));
+      if (chain !== CHAIN_ID){ toast('Switch your wallet to Robinhood Chain.'); btn.textContent = 'Connect Wallet'; return; }
+    }
+    state.wallet = accounts[0];
+    btn.textContent = state.wallet.slice(0, 6) + '…' + state.wallet.slice(-4);
+    btn.classList.add('connected');
+    /* owned-piece loading hooks in here once the staking contract ships */
+    sync();
+    toast('The court receives you.');
+  } catch(e){
+    btn.textContent = 'Connect Wallet';
+    toast('Connection closed.');
+  }
+}
+document.getElementById('btnConnect').onclick = connectWallet;
+sync();
 </script>
 </body>
 </html>
