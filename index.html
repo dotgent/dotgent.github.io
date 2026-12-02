@@ -111,6 +111,7 @@
     transition: all .25s ease;
   }
   .puppet .no{ margin-top:7px; font-size:10px; letter-spacing:.24em; color:rgba(232,220,192,.55); }
+  .puppet .lk{ margin-top:3px; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-hi); }
   .puppet:hover{ transform:translateY(-5px) }
   .puppet:hover img{ border-color:var(--gold) }
   .puppet.sel{ transform:translateY(-8px) }
@@ -120,6 +121,11 @@
     filter:none;
   }
   .puppet.sel .no{ color:var(--gold-hi) }
+  .puppet.seated img{
+    border-color:var(--gold);
+    box-shadow:0 0 0 1px rgba(201,162,39,.55), 0 8px 22px rgba(0,0,0,.5);
+    filter:none;
+  }
   .lineup-note{ font-size:11px; font-style:italic; color:rgba(232,220,192,.45); margin-top:2px; }
 
   .actions{ display:flex; gap:12px; margin-top:16px; flex-wrap:wrap; }
@@ -225,7 +231,7 @@
     <div class="earned">
       <div class="lbl" style="margin-bottom:6px">Earned</div>
       <div class="amt" id="earnedAmt">0</div>
-      <div class="unit">Coins</div>
+      <div class="unit">DALANG</div>
     </div>
     <button class="btn btn-gold" id="btnClaim" disabled>Claim</button>
   </aside>
@@ -320,59 +326,276 @@
 
 /* ================= court state ================= */
 var NFT_CONTRACT = '0x33d37f21ba4ea454cac5597086ae6749794d68f8';
+var STAKING = '0x78801b13ecefcc657f7cb93a982e16a6dc210621';
+var DALANG = '0xb44f858982cdc480637f5e4a267f7edcae73ddd6';
+var RPC_URL = 'https://rpc.mainnet.chain.robinhood.com';
 var CHAIN_ID = 4663, CHAIN_HEX = '0x1237';
+var SCAN_FROM = 127000000, SCAN_CHUNK = 500000;
+var TRANSFER_TOPIC = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
+var SEL = {
+  balanceOf: '0x70a08231', ownerOf: '0x6352211e',
+  isApprovedForAll: '0xe985e9c5', setApprovalForAll: '0xa22cb465',
+  stake: '0x10087fb1', unstake: '0x2e17de78', claimAll: '0xd1058e59',
+  pendingReward: '0x12f7086c', stakedTokensOf: '0xab08d4fc',
+  stakes: '0xd5a44f86', tierDailyRate: '0x8f026472'
+};
 var SAMPLE = [
   { id: 7,   img: 'assets/nft/0007.jpg' }, { id: 42,  img: 'assets/nft/0042.jpg' },
   { id: 117, img: 'assets/nft/0117.jpg' }, { id: 233, img: 'assets/nft/0233.jpg' },
   { id: 512, img: 'assets/nft/0512.jpg' }, { id: 666, img: 'assets/nft/0666.jpg' },
   { id: 815, img: 'assets/nft/0815.jpg' }, { id: 994, img: 'assets/nft/0994.jpg' }
 ];
-var state = { wallet: null, selected: new Set(), days: 30, staked: new Set() };
+var KNOWN_IMG = { 7:0, 42:1, 117:2, 233:3, 512:4, 666:5, 815:6, 994:7 };
+function imgFor(id){
+  var k = KNOWN_IMG[id];
+  return SAMPLE[k !== undefined ? k : (Math.abs(id) % SAMPLE.length)].img;
+}
+var TIER_OF_DAYS = { 7: 0, 30: 1, 90: 2 };
+var state = {
+  wallet: null, provider: null, days: 30, tier: 1,
+  owned: [], staked: new Map(), selected: new Set(),
+  rates: [100n * (10n ** 18n), 150n * (10n ** 18n), 250n * (10n ** 18n)],
+  loaded: false, busy: false
+};
 
 var lineup = document.getElementById('lineup');
-SAMPLE.forEach(function(n){
+var noteEl = document.getElementById('lineupNote');
+function note(t){ noteEl.textContent = t; }
+
+function puppetEl(id, seated, lkText){
   var d = document.createElement('div');
-  d.className = 'puppet'; d.dataset.id = n.id;
-  d.innerHTML = '<img src="' + n.img + '" alt="Shadow Court #' + n.id + '"><div class="no">#' + n.id + '</div>';
+  d.className = 'puppet' + (seated ? ' seated' : '') + (state.selected.has(id) ? ' sel' : '');
+  d.dataset.id = id;
+  d.innerHTML = '<img src="' + imgFor(id) + '" alt="Shadow Court #' + id + '"><div class="no">#' + id + '</div>' +
+    (lkText ? '<div class="lk">' + lkText + '</div>' : '');
   d.onclick = function(){
-    if (state.selected.has(n.id)) state.selected.delete(n.id); else state.selected.add(n.id);
+    if (state.busy) return;
+    if (state.selected.has(id)) state.selected.delete(id); else state.selected.add(id);
     d.classList.toggle('sel'); sync();
   };
-  lineup.appendChild(d);
-});
+  return d;
+}
+function renderSamples(){
+  lineup.innerHTML = '';
+  SAMPLE.forEach(function(n){ lineup.appendChild(puppetEl(n.id, false, '')); });
+}
+function lockText(s){
+  var now = Math.floor(Date.now() / 1000);
+  if (s.lockEnd <= now) return 'Free';
+  var d = Math.ceil((s.lockEnd - now) / 86400);
+  return d + (d === 1 ? ' day left' : ' days left');
+}
+function renderCourt(){
+  lineup.innerHTML = '';
+  state.owned.forEach(function(id){ lineup.appendChild(puppetEl(id, false, '')); });
+  state.staked.forEach(function(s, id){ lineup.appendChild(puppetEl(id, true, lockText(s))); });
+}
+renderSamples();
+
 document.getElementById('seals').addEventListener('click', function(e){
   var s = e.target.closest('.seal'); if (!s) return;
   document.querySelectorAll('.seal').forEach(function(x){ x.classList.remove('on'); });
-  s.classList.add('on'); state.days = +s.dataset.days;
+  s.classList.add('on'); state.days = +s.dataset.days; state.tier = TIER_OF_DAYS[state.days];
+  if (state.loaded) note(state.days + ' days — ' + fmtDALANG(state.rates[state.tier]) + ' DALANG a day, each puppet.');
 });
 
 var toastTimer;
 function toast(msg){
   var el = document.getElementById('toast');
   el.textContent = msg; el.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 3200);
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 3400);
+}
+function selectedOwned(){
+  return Array.from(state.selected).filter(function(id){ return state.owned.indexOf(id) !== -1; });
+}
+function selectedUnlocked(){
+  var now = Math.floor(Date.now() / 1000);
+  return Array.from(state.selected).filter(function(id){
+    var s = state.staked.get(id); return s && s.lockEnd <= now;
+  });
 }
 function sync(){
-  document.getElementById('selCount').textContent = state.selected.size + ' seated';
-  var on = !!state.wallet;
-  document.getElementById('btnStake').disabled   = !(on && state.selected.size);
-  document.getElementById('btnUnstake').disabled = !(on && state.staked.size);
-  document.getElementById('btnClaim').disabled   = !on;
-  document.getElementById('lineupNote').textContent = on
-    ? 'Tap a puppet to seat it in the court.'
-    : 'Connect your wallet to bring your court in.';
+  var cnt = document.getElementById('selCount');
+  cnt.textContent = state.loaded
+    ? state.staked.size + ' seated · ' + state.owned.length + ' in hand'
+    : state.selected.size + ' seated';
+  document.getElementById('btnStake').disabled   = state.busy || !selectedOwned().length;
+  document.getElementById('btnUnstake').disabled = state.busy || !selectedUnlocked().length;
+  document.getElementById('btnClaim').disabled   = state.busy || !state.wallet || !state.staked.size;
 }
-function guard(){
-  if (!state.wallet){ connectWallet(); return false; }
-  toast('The staking altar opens soon.');
-  return false;
+
+/* ================= chain reads (public RPC, small batches) ================= */
+function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+function encU(n){ return BigInt(n).toString(16).padStart(64, '0'); }
+function encA(a){ return a.toLowerCase().replace('0x', '').padStart(64, '0'); }
+function wordAt(hex, i){ return hex.slice(2 + i * 64, 2 + (i + 1) * 64); }
+function wordBig(hex, i){ var w = wordAt(hex, i); return w ? BigInt('0x' + w) : 0n; }
+function groupDigits(s){ return s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function fmtDALANG(wei){
+  var cents = (wei * 100n) / (10n ** 18n);
+  var whole = (cents / 100n).toString(), rem = (cents % 100n).toString().padStart(2, '0');
+  return groupDigits(whole) + (rem === '00' ? '' : '.' + rem);
 }
-document.getElementById('btnStake').onclick = function(){
-  if (!guard()) return;
-  state.selected.forEach(function(id){ state.staked.add(id); }); sync();
-};
-document.getElementById('btnUnstake').onclick = function(){ if (guard()) sync(); };
-document.getElementById('btnClaim').onclick   = function(){ guard(); };
+async function rpc(method, params){
+  var lastErr = null;
+  for (var k = 0; k < 3; k++){
+    try {
+      var r = await fetch(RPC_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: method, params: params }) });
+      var j = await r.json();
+      if (j.error) throw new Error(j.error.message || 'rpc error');
+      return j.result;
+    } catch(e){ lastErr = e; await sleep(900); }
+  }
+  throw lastErr;
+}
+function call(to, data){ return rpc('eth_call', [{ to: to, data: data }, 'latest']); }
+
+async function scanOwned(me){
+  var bal = Number(BigInt(await call(NFT_CONTRACT, SEL.balanceOf + encA(me))));
+  if (!bal) return [];
+  var latest = parseInt(await rpc('eth_blockNumber', []), 16);
+  var upad = '0x' + encA(me);
+  var found = new Set();
+  for (var from = SCAN_FROM; from <= latest; from += SCAN_CHUNK){
+    var to = Math.min(from + SCAN_CHUNK - 1, latest);
+    var logs = await rpc('eth_getLogs', [{ address: NFT_CONTRACT,
+      fromBlock: '0x' + from.toString(16), toBlock: '0x' + to.toString(16),
+      topics: [TRANSFER_TOPIC, null, upad] }]);
+    (logs || []).forEach(function(l){ found.add(parseInt(l.topics[3], 16)); });
+    await sleep(250);
+  }
+  var owned = [];
+  var cand = Array.from(found).filter(function(id){ return !state.staked.has(id); });
+  cand.sort(function(a, b){ return a - b; });
+  for (var i = 0; i < cand.length; i++){
+    var o = await call(NFT_CONTRACT, SEL.ownerOf + encU(cand[i]));
+    if (o && o.slice(-40).toLowerCase() === me.toLowerCase().slice(2)) owned.push(cand[i]);
+    if (owned.length >= bal) break;
+    await sleep(150);
+  }
+  return owned;
+}
+
+function updateEarned(){
+  var total = 0n;
+  state.staked.forEach(function(s){ total += s.pending; });
+  document.getElementById('earnedAmt').textContent = fmtDALANG(total);
+}
+
+async function loadCourt(){
+  var me = state.wallet; if (!me) return;
+  state.loaded = false; sync();
+  note('Calling your court in…');
+  try {
+    for (var t = 0; t < 3; t++){
+      state.rates[t] = BigInt(await call(STAKING, SEL.tierDailyRate + encU(t)));
+      await sleep(150);
+    }
+    var res = await call(STAKING, SEL.stakedTokensOf + encA(me));
+    var n = Number(wordBig(res, 1)), ids = [];
+    for (var i = 0; i < n; i++) ids.push(Number(wordBig(res, 2 + i)));
+    state.staked = new Map();
+    for (var j = 0; j < ids.length; j++){
+      var st = await call(STAKING, SEL.stakes + encU(ids[j]));
+      var pr = await call(STAKING, SEL.pendingReward + encU(ids[j]));
+      state.staked.set(ids[j], { tier: Number(wordBig(st, 1)), lockEnd: Number(wordBig(st, 3)), pending: BigInt(pr) });
+      await sleep(150);
+    }
+    state.owned = await scanOwned(me);
+    state.selected.clear();
+    state.loaded = true;
+    renderCourt(); updateEarned(); sync();
+    note(state.owned.length + state.staked.size === 0
+      ? 'No puppets answer to this wallet yet.'
+      : state.days + ' days — ' + fmtDALANG(state.rates[state.tier]) + ' DALANG a day, each puppet.');
+  } catch(e){
+    note('The court could not be read. Reconnect to try again.');
+  }
+}
+
+async function refreshPending(){
+  if (!state.wallet || !state.staked.size || state.busy) return;
+  try {
+    var ids = Array.from(state.staked.keys());
+    for (var i = 0; i < ids.length; i++){
+      var pr = await call(STAKING, SEL.pendingReward + encU(ids[i]));
+      var s = state.staked.get(ids[i]); if (s) s.pending = BigInt(pr);
+      await sleep(150);
+    }
+    updateEarned(); sync();
+  } catch(e){ /* quiet */ }
+}
+setInterval(refreshPending, 25000);
+
+/* ================= transactions (via the connected wallet) ================= */
+async function waitReceipt(hash){
+  for (var i = 0; i < 40; i++){
+    await sleep(3000);
+    var r = await state.provider.request({ method: 'eth_getTransactionReceipt', params: [hash] });
+    if (r) return r;
+  }
+  return null;
+}
+async function sendTx(to, data){
+  var hash = await state.provider.request({ method: 'eth_sendTransaction',
+    params: [{ from: state.wallet, to: to, data: data }] });
+  var r = await waitReceipt(hash);
+  if (!r) throw new Error('no receipt');
+  if (!(r.status === '0x1' || r.status === 1)) throw new Error('reverted');
+  return hash;
+}
+
+async function doStake(){
+  if (!state.wallet){ connectWallet(); return; }
+  var ids = selectedOwned();
+  if (!ids.length || state.busy) return;
+  state.busy = true; sync();
+  try {
+    var appr = await call(NFT_CONTRACT, SEL.isApprovedForAll + encA(state.wallet) + encA(STAKING));
+    if (BigInt(appr) === 0n){
+      toast('First, open the court gates in your wallet…');
+      await sendTx(NFT_CONTRACT, SEL.setApprovalForAll + encA(STAKING) + encU(1));
+    }
+    for (var i = 0; i < ids.length; i++){
+      toast('Seating #' + ids[i] + ' — ' + (i + 1) + ' of ' + ids.length + '…');
+      await sendTx(STAKING, SEL.stake + encU(ids[i]) + encU(state.tier));
+    }
+    toast('Seated. The court is watching.');
+    await loadCourt();
+  } catch(e){ toast('Closed. Nothing moved.'); }
+  state.busy = false; sync();
+}
+async function doUnstake(){
+  if (!state.wallet){ connectWallet(); return; }
+  var ids = selectedUnlocked();
+  if (!ids.length || state.busy) return;
+  state.busy = true; sync();
+  try {
+    for (var i = 0; i < ids.length; i++){
+      toast('Releasing #' + ids[i] + ' — ' + (i + 1) + ' of ' + ids.length + '…');
+      await sendTx(STAKING, SEL.unstake + encU(ids[i]));
+    }
+    toast('Released, with everything they earned.');
+    await loadCourt();
+  } catch(e){ toast('Closed. Nothing moved.'); }
+  state.busy = false; sync();
+}
+async function doClaim(){
+  if (!state.wallet){ connectWallet(); return; }
+  if (!state.staked.size || state.busy) return;
+  state.busy = true; sync();
+  try {
+    toast('Confirm the claim in your wallet…');
+    await sendTx(STAKING, SEL.claimAll);
+    toast('Claimed. The Dalang pays his court.');
+    await loadCourt();
+  } catch(e){ toast('Closed. Nothing moved.'); }
+  state.busy = false; sync();
+}
+document.getElementById('btnStake').onclick = doStake;
+document.getElementById('btnUnstake').onclick = doUnstake;
+document.getElementById('btnClaim').onclick = doClaim;
 
 /* ================= wallet (proven WalletConnect pattern) ================= */
 function loadScript(u){ return new Promise(function(res, rej){ var s = document.createElement('script'); s.src = u; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
@@ -425,11 +648,11 @@ async function connectWallet(){
       if (chain !== CHAIN_ID){ toast('Switch your wallet to Robinhood Chain.'); btn.textContent = 'Connect Wallet'; return; }
     }
     state.wallet = accounts[0];
+    state.provider = eip1193;
     btn.textContent = state.wallet.slice(0, 6) + '…' + state.wallet.slice(-4);
     btn.classList.add('connected');
-    /* owned-piece loading hooks in here once the staking contract ships */
-    sync();
     toast('The court receives you.');
+    loadCourt();
   } catch(e){
     btn.textContent = 'Connect Wallet';
     toast('Connection closed.');
