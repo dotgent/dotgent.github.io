@@ -75,22 +75,6 @@
     color:rgba(232,220,192,.5);
   }
   .court-stat b{ color:var(--gold-hi); font-weight:normal; }
-  .ca-row{
-    display:flex; align-items:center; gap:10px; margin-top:12px;
-    border:1px solid rgba(201,162,39,.22); border-radius:10px;
-    padding:9px 12px; background:rgba(201,162,39,.04);
-  }
-  .ca-label{ font-size:11px; letter-spacing:.22em; color:var(--gold-hi); }
-  .ca-addr{ font-size:12px; letter-spacing:.08em; color:rgba(232,220,192,.75); }
-  .ca-copy{
-    margin-left:auto; font-family:inherit; cursor:pointer;
-    font-size:10px; letter-spacing:.26em; text-transform:uppercase;
-    color:var(--gold-hi); background:rgba(201,162,39,.08);
-    border:1px solid var(--gold-dim); border-radius:8px; padding:7px 12px;
-    transition:all .25s ease;
-  }
-  .ca-copy:hover{ border-color:var(--gold) }
-
   /* ---------- the stage (staking altar) ---------- */
   .stage{
     position:relative; z-index:3;
@@ -261,7 +245,7 @@
 
   /* ---- poster typography ---- */
   .brand .court, .inscription h1, .lbl, .btn, .seal-btn, .court-stat,
-  .grouplbl, .ca-label, .ca-copy, #toast, .puppet .badge{
+  .grouplbl, #toast, .puppet .badge{
     font-family:'Cinzel', Georgia, 'Times New Roman', serif;
   }
   .brand .court{ font-weight:700; }
@@ -340,8 +324,6 @@
     background:linear-gradient(180deg, rgba(0,0,0,.3), rgba(0,0,0,0) 78%);
     border-radius:14px;
   }
-  .ca-row{ background:rgba(0,0,0,.35); }
-
   /* ================= THE CURTAIN ================= */
   #curtain{ position:fixed; inset:0; z-index:80; overflow:hidden; cursor:pointer; }
   #curtain.done{ display:none; }
@@ -509,11 +491,6 @@
       <button class="btn btn-ghost" id="btnUnstake" disabled>Unstake</button>
     </div>
     <a class="btn btn-ghost btn-link" href="https://opensea.io/collection/shadowcourt" target="_blank" rel="noopener">Buy on OpenSea</a>
-    <div class="ca-row">
-      <span class="ca-label">$DALANG</span>
-      <span class="ca-addr">0xb44f…ddd6</span>
-      <button type="button" class="ca-copy" id="btnCopyCA">Buy now</button>
-    </div>
   </section>
 
   <aside class="altar">
@@ -622,7 +599,6 @@
 /* ================= court state ================= */
 var NFT_CONTRACT = '0x33d37f21ba4ea454cac5597086ae6749794d68f8';
 var STAKING = '0x51df62f014d2ad993dabbfe722fee5a9de796b68';
-var DALANG = '0xb44f858982cdc480637f5e4a267f7edcae73ddd6';
 var RPC_URL = 'https://rpc.mainnet.chain.robinhood.com';
 var CHAIN_ID = 4663, CHAIN_HEX = '0x1237';
 var SCAN_FROM = 127000000, SCAN_CHUNK = 500000;
@@ -1010,21 +986,6 @@ async function refreshCourtCount(){
   } catch(e){ /* keep the last shown count */ }
 }
 refreshCourtCount();
-
-/* ================= DALANG contract address copy ================= */
-document.getElementById('btnCopyCA').onclick = async function(){
-  var btn = this;
-  try { await navigator.clipboard.writeText(DALANG); }
-  catch(e){
-    var ta = document.createElement('textarea');
-    ta.value = DALANG; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); } catch(_){ /* clipboard unavailable */ }
-    ta.remove();
-  }
-  btn.textContent = 'Copied';
-  setTimeout(function(){ btn.textContent = 'Buy now'; }, 1600);
-};
 
 /* ================= transactions (via the connected wallet) ================= */
 async function waitReceipt(hash){
